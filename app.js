@@ -31,7 +31,7 @@ $("#chat-header").innerHTML=(window.innerWidth<=760?'<button class="icon-button 
 $("#context-banner").classList.toggle("hidden",state.space!=="business");if(state.space==="business")$("#context-banner").innerHTML='<span>▣</span><span>Percakapan layanan <b>'+safe(c.service||"PLUITS")+'</b> · '+(c.order?"Terkait pesanan "+safe(c.order):"Pertanyaan pelanggan")+'</span>';
 const msgs=c.messages||[];
 $("#message-stream").innerHTML=(state.selectedMessages.length?'<div class="message-selection-bar"><span>'+state.selectedMessages.length+' dipilih</span><button data-selection-action="copy">Salin</button><button data-selection-action="forward">'+forwardIcon+'</button><button data-selection-action="delete">Hapus</button><button data-selection-action="cancel">×</button></div>':"")+'<div class="date-divider">Hari ini</div>'+msgs.map((m,i)=>{
-let body=m.product?productMarkup(m.product):m.type==="image"?(m.src?'<div class="shared-media"><img src="'+m.src+'" alt="'+safe(m.name||"Foto")+'" loading="lazy"></div>':'<div class="shared-media"><div class="photo-placeholder">Foto</div></div>'):m.type==="video"?(m.src?'<div class="shared-media"><video src="'+m.src+'" controls playsinline preload="metadata"></video></div>':'<div class="file-message">Video</div>'):m.type==="file"?'<a class="file-message" href="'+m.src+'" download="'+safe(m.name||"berkas")+'"><span class="file-icon">↧</span><span><b>'+safe(m.name||"Dokumen")+'</b><small>'+safe(m.size||"File")+'</small></span></a>':m.type==="audio"?'<div class="audio-message"><button class="audio-play" type="button">▶</button><span class="audio-wave">'+Array.from({length:22},(_,i)=>'<i style="height:'+([7,12,18,10,22,14,8,17,24,11,16,8,20,13,7,18,11,22,9,15,7,13][i])+'px"></i>').join("")+'</span><small>'+safe(m.duration||"0:15")+'</small></div>':safe(m.text||"");
+let body=m.product?productMarkup(m.product):m.type==="image"?(m.src?'<div class="shared-media"><img src="'+m.src+'" alt="'+safe(m.name||"Foto")+'" loading="lazy"></div>':'<div class="shared-media"><div class="photo-placeholder">Foto</div></div>'):m.type==="video"?(m.src?'<div class="shared-media"><video src="'+m.src+'" controls playsinline preload="metadata"></video></div>':'<div class="file-message">Video</div>'):m.type==="file"?'<a class="file-message" href="'+m.src+'" download="'+safe(m.name||"berkas")+'"><span class="file-icon">↧</span><span><b>'+safe(m.name||"Dokumen")+'</b><small>'+safe(m.size||"File")+'</small></span></a>':m.type==="audio"?'<div class="audio-message"><button class="audio-play" type="button">▶</button><span class="audio-wave">'+Array.from({length:22},(_,i)=>'<i style="height:'+([7,12,18,10,22,14,8,17,24,11,16,8,20,13,7,18,11,22,9,15,7,13][i])+'px"></i>').join("")+'</span><small>'+safe(m.duration||"0:15")+'</small></div>':safe(String(m.text||"").replace(/\\n|\/n/g,"\n"));
 const selected=state.selectedMessages.includes(i);return '<div class="message-row '+(m.mine?"mine":"")+(selected?" message-selected":"")+'" data-message-index="'+i+'">'+(m.sender?'<small class="message-sender">'+safe(m.sender)+'</small>':"")+'<div class="message-action-rail"><button class="message-action" data-message-action="reply" data-index="'+i+'" aria-label="Balas">'+replyIcon+'</button><button class="message-action" data-message-action="forward" data-index="'+i+'" aria-label="Teruskan">'+forwardIcon+'</button></div><div class="message-bubble '+(m.type==="image"||m.type==="video"?"media-bubble":"")+'">'+(m.replyTo?'<div class="message-quote"><b>'+safe(m.replyTo.sender)+'</b><span>'+safe(m.replyTo.text)+'</span></div>':"")+body+(m.caption&&m.type!=="image"?'<div class="attachment-caption">'+safe(m.caption)+'</div>':'')+'<span class="message-time">'+safe(m.time||"09.41")+(m.mine?" · ✓✓":"")+'</span></div></div>';
 }).join("");
 $("#message-stream").scrollTop=$("#message-stream").scrollHeight;$("#product-tool").classList.toggle("hidden",state.space!=="business");$("#message-input").placeholder=state.space==="business"?"Balas pelanggan...":"Tulis pesan...";
@@ -93,42 +93,38 @@ async function deriveDeviceLockHash(password,salt){
   return bytesToBase64(new Uint8Array(bits));
 }
 function initAppLock(){
-  const screen=$("#app-lock-screen"),form=$("#app-lock-form"),password=$("#app-lock-password"),confirm=$("#app-lock-confirm");
+  const screen=$("#app-lock-screen"),form=$("#app-lock-form"),password=$("#app-lock-password");
   const title=$("#lock-title"),description=$("#lock-description"),eyebrow=$("#lock-eyebrow"),label=$("#lock-password-label");
-  const confirmWrap=$("#lock-confirm-wrap"),submit=$("#app-lock-submit"),error=$("#app-lock-error");
+  const submit=$("#app-lock-submit"),error=$("#app-lock-error");
   const saved=(()=>{try{return JSON.parse(localStorage.getItem(APP_LOCK_STORAGE_KEY)||"null")}catch{return null}})();
-  const setup=!saved||!saved.salt||!saved.hash;
-  title.textContent=setup?"Buat kata sandi":"Masukkan kata sandi";
-  description.textContent=setup?"Buat kunci untuk membuka My PLUITS di perangkat ini.":"Masukkan kata sandi untuk membuka ruang pesan Anda.";
+  // Replace any legacy password with the six-digit app-unlock PIN once.
+  const setup=!saved||!saved.salt||!saved.hash||saved.pinLength!==6;
+  title.textContent=setup?"Buat PIN aplikasi":"Masukkan PIN";
+  description.textContent=setup?"Buat PIN 6 angka untuk membuka My PLUITS di perangkat ini.":"Masukkan PIN 6 angka untuk membuka aplikasi.";
   eyebrow.textContent=setup?"PENGAMANAN PERANGKAT":"MY PLUITS TERKUNCI";
-  label.textContent=setup?"Kata sandi baru":"Kata sandi";
-  password.placeholder=setup?"Minimal 4 karakter":"Kata sandi aplikasi";
-  password.autocomplete=setup?"new-password":"current-password";
-  confirmWrap.classList.toggle("hidden",!setup);
-  confirm.required=setup;
-  submit.textContent=setup?"Buat kata sandi":"Buka My PLUITS";
+  label.textContent="PIN 6 angka";
+  password.placeholder="••••••";password.inputMode="numeric";password.pattern="[0-9]{6}";password.maxLength=6;password.autocomplete="off";
+  submit.textContent=setup?"Simpan PIN":"Buka My PLUITS";
+  password.addEventListener("input",()=>{password.value=password.value.replace(/[^0-9]/g,"").slice(0,6)});
   form.addEventListener("submit",async event=>{
     event.preventDefault();error.textContent="";
     const value=password.value;
-    if(value.length<4){error.textContent="Kata sandi minimal 4 karakter.";password.focus();return}
+    if(!/^\d{6}$/.test(value)){error.textContent="PIN harus tepat 6 angka.";password.focus();return}
     submit.disabled=true;submit.textContent="Memeriksa…";
     try{
       if(setup){
-        if(value!==confirm.value){error.textContent="Kedua kata sandi belum sama.";confirm.focus();return}
         const salt=crypto.getRandomValues(new Uint8Array(16));
         const hash=await deriveDeviceLockHash(value,salt);
-        localStorage.setItem(APP_LOCK_STORAGE_KEY,JSON.stringify({version:1,algorithm:"PBKDF2-SHA256",iterations:310000,salt:bytesToBase64(salt),hash}));
+        localStorage.setItem(APP_LOCK_STORAGE_KEY,JSON.stringify({version:2,pinLength:6,algorithm:"PBKDF2-SHA256",iterations:310000,salt:bytesToBase64(salt),hash}));
       }else{
         const hash=await deriveDeviceLockHash(value,base64ToBytes(saved.salt));
-        if(hash!==saved.hash){error.textContent="Kata sandi tidak cocok. Coba lagi.";password.value="";password.focus();return}
+        if(hash!==saved.hash){error.textContent="PIN tidak cocok. Coba lagi.";password.value="";password.focus();return}
       }
-      $("#app").classList.remove("app-locked");
-      screen.remove();
-      render();
+      $("#app").classList.remove("app-locked");screen.remove();render();
     }catch(e){
       error.textContent="Pengamanan perangkat tidak dapat dijalankan. Pastikan browser mendukung keamanan perangkat.";
     }finally{
-      if(document.body.contains(screen)){submit.disabled=false;submit.textContent=setup?"Buat kata sandi":"Buka My PLUITS"}
+      if(document.body.contains(screen)){submit.disabled=false;submit.textContent=setup?"Simpan PIN":"Buka My PLUITS"}
     }
   });
   password.focus();
