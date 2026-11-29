@@ -810,3 +810,14 @@ button{ -webkit-tap-highlight-color:transparent }
  .app-shell.chat-open .header-actions button{width:37px;height:38px;min-width:37px;flex-basis:37px}
  .app-shell.chat-open .header-actions .ui-icon{width:20px;height:20px}
 }
+
+.chat-option .option-title{display:block;font-weight:650}.chat-option small{display:block;margin-top:3px;color:#84928b;font-size:11px;line-height:1.45;font-weight:400}
+.contact-separation{border-top:1px solid #edf0ed;margin:7px 0 2px;padding-top:5px}
+.contact-setting-list{display:flex;flex-direction:column}.contact-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid #edf1ee;cursor:pointer}
+.contact-toggle span{display:flex;flex-direction:column;gap:3px}.contact-toggle b{font-size:13px;color:#2c4339}.contact-toggle small{font-size:11px;color:#89958f}
+.contact-toggle input{position:absolute;opacity:0;pointer-events:none}.contact-toggle i{width:42px;height:24px;border-radius:20px;background:#dce4df;position:relative;flex:0 0 42px;transition:background .18s}
+.contact-toggle i:after{content:"";position:absolute;width:18px;height:18px;top:3px;left:3px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform .18s}
+.contact-toggle input:checked+i{background:#218c74}.contact-toggle input:checked+i:after{transform:translateX(18px)}
+.category-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.category-choice{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid #e5ece7;border-radius:10px;color:#385047;font-size:12px}
+.category-choice input{accent-color:#208c73;width:16px;height:16px}.category-create{display:flex;gap:8px;margin:12px 0}.category-create input{min-width:0;flex:1;border:1px solid #dfe8e2;border-radius:10px;padding:0 11px;font-size:12px}
+.confirm-note{font-size:12px;line-height:1.6;color:#65776e;padding:4px 0 12px}
