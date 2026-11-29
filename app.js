@@ -104,17 +104,20 @@ async function deriveDeviceLockHash(password,salt){
 }
 function initAppLock(){
   const screen=$("#app-lock-screen"),form=$("#app-lock-form"),password=$("#app-lock-password");
-  const error=$("#app-lock-error"),submit=$("#app-lock-submit");
+  const error=$("#app-lock-error"),boxes=$("#pin-boxes"),emblem=$("#lock-emblem"),success=$("#lock-success");
   const PIN_KEY="my-pluits-profile-app-pin";
-  // Front-end prototype assumes the owner has already configured a PIN in Profile > Security.
   if(!localStorage.getItem(PIN_KEY))localStorage.setItem(PIN_KEY,"123456");
-  password.inputMode="numeric";password.pattern="[0-9]{6}";password.maxLength=6;password.autocomplete="off";
-  password.addEventListener("input",()=>{password.value=password.value.replace(/[^0-9]/g,"").slice(0,6)});
-  form.addEventListener("submit",event=>{
-    event.preventDefault();error.textContent="";
-    if(!/^\d{6}$/.test(password.value)){error.textContent="Masukkan PIN 6 angka.";return}
-    if(password.value!==localStorage.getItem(PIN_KEY)){error.textContent="PIN tidak sesuai. Coba lagi.";password.value="";password.focus();return}
-    $("#app").classList.remove("app-locked");screen.remove();render();
-  });
-  password.focus();
+  password.inputMode="numeric";password.pattern="[0-9]{6}";password.maxLength=6;password.autocomplete="one-time-code";
+  const paint=()=>{[...boxes.children].forEach((box,i)=>{box.classList.toggle("filled",i<password.value.length);box.classList.toggle("active",i===password.value.length&&password.value.length<6)})};
+  const clickSound=()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.setValueAtTime(1150,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(620,ctx.currentTime+.055);gain.gain.setValueAtTime(.055,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.075);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.08);osc.onended=()=>ctx.close()}catch{}};
+  const unlock=()=>{screen.classList.add("unlocking");emblem.classList.add("unlock-turn");success.classList.add("show");clickSound();setTimeout(()=>{$("#app").classList.remove("app-locked");screen.remove();render()},420)};
+  let checking=false;
+  const check=()=>{if(password.value.length!==6||checking)return;checking=true;error.textContent="";
+    if(password.value===localStorage.getItem(PIN_KEY)){unlock();return}
+    form.classList.remove("pin-error");void form.offsetWidth;form.classList.add("pin-error");password.value="";paint();checking=false;password.focus();
+  };
+  password.addEventListener("input",()=>{password.value=password.value.replace(/[^0-9]/g,"").slice(0,6);paint();check()});
+  form.addEventListener("submit",event=>{event.preventDefault();check()});
+  boxes.addEventListener("click",()=>password.focus());
+  paint();setTimeout(()=>password.focus(),80);
 }
