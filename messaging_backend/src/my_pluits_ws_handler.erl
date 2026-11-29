@@ -35,10 +35,25 @@ websocket_handle({text, Payload}, State = #{authenticated := true}) ->
     case decode_json(Payload) of
         {ok, #{<<"type">> := <<"ping">>}} ->
             {reply, {text, jsx:encode(#{<<"type">> => <<"pong">>})}, State};
+        {ok, #{<<"type">> := <<"send_message">>} = Frame} ->
+            case my_pluits_message_protocol:validate_send(Frame) of
+                {ok, _Validated} ->
+                    {reply, {text, jsx:encode(#{
+                        <<"type">> => <<"message_rejected">>,
+                        <<"code">> => <<"delivery_not_configured">>,
+                        <<"retryable">> => true
+                    })}, State};
+                {error, Code} ->
+                    {reply, {text, jsx:encode(#{
+                        <<"type">> => <<"message_rejected">>,
+                        <<"code">> => atom_to_binary(Code, utf8),
+                        <<"retryable">> => false
+                    })}, State}
+            end;
         {ok, _} ->
             {reply, {text, jsx:encode(#{
                 <<"type">> => <<"not_ready">>,
-                <<"reason">> => <<"conversation_authorization_and_delivery_adapter_not_connected">>
+                <<"reason">> => <<"unsupported_message_type">>
             })}, State};
         _ ->
             {reply, {text, jsx:encode(#{<<"type">> => <<"invalid_json">>})}, State}
