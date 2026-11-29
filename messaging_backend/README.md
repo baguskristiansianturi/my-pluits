@@ -46,3 +46,8 @@ docker run --rm -p 8080:8080 my-pluits-messaging
 ```
 
 Without JWT environment variables, health reports WebSocket authentication as unconfigured and WebSocket authentication fails closed.
+
+
+## Hosting and costs
+
+See [BACKEND-COST-PLAN.md](../BACKEND-COST-PLAN.md) for the no-budget development path, free-host limitations and future operating-cost estimates.
