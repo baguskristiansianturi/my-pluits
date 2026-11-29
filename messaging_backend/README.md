@@ -9,6 +9,8 @@ This is the first independently buildable Erlang/OTP service boundary for My PLU
 - `/ws` WebSocket handshake with origin allowlist.
 - First WebSocket frame carries the existing PLUITS Go opaque access token. Erlang validates it by calling `GET /v1/identity/me` over verified HTTPS; Go remains the source of truth for session expiry and revocation.
 - Authenticated `ping` / `pong` for connection testing.
+- Strict, version-stable `send_message` envelope validation (UUID conversation/client IDs, Base64URL payload and bounded payload size); sender identity is never accepted from the client.
+- Invalid envelopes are rejected with explicit protocol error codes. Structurally valid messages are still rejected as `delivery_not_configured` until trusted conversation authorization and durable storage are connected.
 
 ## Deliberate limitations
 
