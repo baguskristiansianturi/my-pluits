@@ -18,8 +18,9 @@ const { chromium } = require("playwright");
       await pin.fill("1234");
       await page.waitForFunction(() => !document.querySelector("#app-lock-screen"), { timeout: 8000 });
 
-      const chats = page.locator("#home-conversation-list .conversation-item");
-      await page.waitForFunction(() => document.querySelectorAll("#home-conversation-list .conversation-item").length >= 10);
+      const listSelector = viewport.width <= 760 ? "#home-conversation-list .conversation-item" : "#conversation-list .conversation-item";
+      const chats = page.locator(listSelector);
+      await page.waitForFunction((selector) => document.querySelectorAll(selector).length >= 10, listSelector);
       assert.equal(await chats.count(), 10, "Demo personal/group conversations must be present");
       await chats.first().click();
       await page.waitForFunction(() => document.querySelector("#chat-view") && !document.querySelector("#chat-view").classList.contains("hidden"));
