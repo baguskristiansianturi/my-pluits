@@ -617,3 +617,13 @@ button{ -webkit-tap-highlight-color:transparent }
 .story-fullscreen-modal .story-viewer-top{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;}
 .story-fullscreen-modal .story-viewer-content{min-height:0;padding:24px;}
 .story-fullscreen-modal .story-viewer-bottom{padding:14px 16px calc(14px + env(safe-area-inset-bottom));}
+
+/* Full-screen Story viewer, edge-to-edge on phones */
+.story-fullscreen-backdrop{position:fixed!important;inset:0!important;z-index:12000!important;display:block!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;padding:0!important;margin:0!important;background:#000!important;overflow:hidden!important}
+.story-fullscreen-modal{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;width:100vw!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#090909!important;box-shadow:none!important;overflow:hidden!important}
+.story-fullscreen-modal .story-viewer{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;border-radius:0!important;overflow:hidden!important}
+.story-fullscreen-modal .story-viewer-top{flex:0 0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 12px!important}
+.story-fullscreen-modal .story-viewer-content{display:grid;place-items:center;flex:1 1 auto;min-height:0!important;padding:12px!important;overflow:hidden}
+.story-fullscreen-modal .story-viewer-bottom{flex:0 0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}
+.message-bubble{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.story-fullscreen-backdrop,.story-fullscreen-modal{width:100vw!important;height:100dvh!important;max-height:100dvh!important}.story-fullscreen-modal .story-viewer-content{padding:8px!important}}
