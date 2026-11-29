@@ -842,3 +842,37 @@ button{ -webkit-tap-highlight-color:transparent }
 .legal-link-row span{font-size:13px;font-weight:600}
 .legal-link-row b{font-size:20px;color:var(--muted);font-weight:400}
 @media(max-width:760px){.legal-document{padding:16px 14px}.legal-section p{font-size:12px;line-height:1.7}.legal-section h3{font-size:13px}.legal-draft-notice{font-size:11px}}
+
+
+/* Contact profile: full-size identity and clear information hierarchy */
+.contact-profile-hero{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;margin:8px 0 18px;box-shadow:0 8px 28px #173c3210}
+.contact-profile-cover{height:112px;background:linear-gradient(125deg,#dff2ec 0%,#edf6f2 52%,#d5ebe4 100%)}
+.contact-profile-main{position:relative;padding:0 22px 22px;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.contact-profile-avatar{width:156px;height:156px;flex:0 0 156px;margin-top:-72px;border:5px solid #fff;border-radius:50%;overflow:hidden;background:#e8f2ee;box-shadow:0 5px 22px #183b3020;display:grid;place-items:center}
+.contact-profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.contact-profile-avatar .avatar{width:100%;height:100%;border-radius:50%;font-size:42px}
+.contact-profile-heading{min-width:160px;flex:1;padding:0 0 9px}
+.contact-profile-heading h1{font-size:25px;line-height:1.2;margin:0 0 5px;letter-spacing:-.6px}
+.contact-profile-heading p{margin:0 0 8px;color:#788780;font-size:13px}
+.contact-profile-heading .profile-presence{display:inline-flex;font-size:11px}
+.profile-presence.is-online{color:#168d78}
+.contact-profile-actions{display:flex;gap:8px;padding-bottom:4px}
+.contact-profile-list{background:#fff;border:1px solid var(--line);border-radius:16px;margin:0 0 14px;padding:8px 18px;box-shadow:0 5px 20px #173c3208}
+.contact-profile-section-title{padding:12px 2px 8px;color:#84928b;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.contact-profile-row{display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 2px;border-top:1px solid #edf1ef}
+.contact-profile-row>div{flex:1;min-width:0}
+.contact-profile-icon{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:#eff7f4;color:var(--teal);display:grid;place-items:center;font-size:17px;font-weight:700}
+.contact-profile-row b{font-size:12px;color:#293b35}
+.contact-profile-row p{font-size:11px;line-height:1.5;color:#84918b;margin:4px 0 0;overflow-wrap:anywhere}
+.profile-copy-user{border:0;background:#eff7f4;color:var(--teal-dark);border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700}
+.contact-profile-chevron{font-size:24px;color:#a1ada7}
+.contact-profile-safety .contact-profile-icon{background:#f7f2f0;color:#9a6558}
+.profile-edit-preview{width:104px;height:104px;border-radius:50%;overflow:hidden;background:#eaf3ef;color:var(--teal);display:grid;place-items:center;margin:8px auto 14px;font-size:30px;font-weight:800}
+.profile-edit-preview img{width:100%;height:100%;object-fit:cover}
+.profile-photo-picker{display:block;text-align:center;margin:0 auto 18px;max-width:190px;cursor:pointer}
+.profile-edit-label{display:block;color:#53645c;font-size:12px;font-weight:700;margin:12px 0}
+.profile-edit-label input{display:block;width:100%;box-sizing:border-box;margin-top:7px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;color:#263b34;background:#fff}
+.profile-edit-username{display:flex;flex-direction:column;gap:5px;background:#f5f8f6;border-radius:11px;padding:12px;margin:12px 0;color:#42554d;font-size:12px}
+.profile-edit-username span{font-weight:700;color:#263b34}
+.profile-edit-username small{font-size:10px;color:#84918b}
+@media(max-width:640px){.contact-profile-cover{height:88px}.contact-profile-main{padding:0 14px 16px;gap:10px}.contact-profile-avatar{width:124px;height:124px;flex-basis:124px;margin-top:-58px;border-width:4px}.contact-profile-avatar .avatar{font-size:34px}.contact-profile-heading{flex-basis:calc(100% - 140px);padding-bottom:0}.contact-profile-heading h1{font-size:20px}.contact-profile-actions{width:100%;padding:6px 0 0}.contact-profile-actions button{flex:1}.contact-profile-list{padding:6px 13px}.contact-profile-row{gap:11px}.contact-profile-row>div{flex:1}}
