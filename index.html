@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="My PLUITS — komunikasi personal dan layanan bisnis dalam satu aplikasi.">
   <title>My PLUITS</title>
-  <link rel="stylesheet" href="./styles.css?v=app-pin-story-fullscreen-20261129-21">
+  <link rel="stylesheet" href="./styles.css?v=app-lock-gate-only-20261129-22">
 </head>
 <body>
   <div id="app" class="app-shell app-locked">
@@ -14,16 +14,16 @@
       <div class="app-lock-card">
         <div class="lock-brand"><span class="brand-mark"><span></span></span><span>my <b>PLUITS</b></span></div>
         <div class="lock-emblem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
-        <p class="lock-eyebrow" id="lock-eyebrow">RUANG PESAN PRIBADI</p>
-        <h1 id="lock-title">Buat PIN aplikasi</h1>
-        <p class="lock-description" id="lock-description">Gunakan PIN 6 angka untuk membuka My PLUITS di perangkat ini.</p>
+        <p class="lock-eyebrow" id="lock-eyebrow">MY PLUITS TERKUNCI</p>
+        <h1 id="lock-title">Masukkan PIN</h1>
+        <p class="lock-description" id="lock-description">Aplikasi terkunci. Masukkan PIN untuk melanjutkan.</p>
         <form id="app-lock-form" class="app-lock-form">
-          <label for="app-lock-password" id="lock-password-label">PIN 6 angka</label>
+          <label for="app-lock-password" id="lock-password-label">PIN aplikasi</label>
           <input id="app-lock-password" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="PIN aplikasi enam angka" required>
           <p class="lock-error" id="app-lock-error" role="alert"></p>
           <button class="lock-submit" id="app-lock-submit" type="submit">Buka My PLUITS</button>
         </form>
-        <p class="lock-footnote">PIN ini hanya untuk membuka aplikasi pada perangkat ini.</p>
+        <p class="lock-footnote">Demo PIN awal: <b>123456</b>. PIN dapat diubah melalui Profil &gt; Keamanan.</p>
       </div>
     </section>
 
@@ -105,6 +105,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
   </div>
-  <script src="./app.js?v=app-pin-story-fullscreen-20261129-21"></script>
+  <script src="./app.js?v=app-lock-gate-only-20261129-22"></script>
 </body>
 </html>
