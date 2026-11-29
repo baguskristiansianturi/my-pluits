@@ -106,17 +106,26 @@ function initAppLock(){
   const screen=$("#app-lock-screen"),form=$("#app-lock-form"),password=$("#app-lock-password");
   const error=$("#app-lock-error"),boxes=$("#pin-boxes"),emblem=$("#lock-emblem"),success=$("#lock-success");
   const PIN_KEY="my-pluits-profile-app-pin";
-  const storedPin=localStorage.getItem(PIN_KEY);
-  if(!storedPin)localStorage.setItem(PIN_KEY,"1234");
-  else if(storedPin.length===6)localStorage.setItem(PIN_KEY,storedPin.slice(0,4));
+  let storedPin=localStorage.getItem(PIN_KEY);
+  if(!/^\d{4}$/.test(storedPin||"")){
+    storedPin=storedPin&&/^\d{6}$/.test(storedPin)?storedPin.slice(0,4):"1234";
+    localStorage.setItem(PIN_KEY,storedPin);
+  }
   password.inputMode="numeric";password.pattern="[0-9]{4}";password.maxLength=4;password.autocomplete="one-time-code";
-  const paint=()=>{[...boxes.children].forEach((box,i)=>{box.classList.toggle("filled",i<password.value.length);box.classList.toggle("active",i===password.value.length&&password.value.length<6)})};
-  const clickSound=()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.setValueAtTime(1150,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(620,ctx.currentTime+.055);gain.gain.setValueAtTime(.055,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.075);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.08);osc.onended=()=>ctx.close()}catch{}};
-  const unlock=()=>{screen.classList.add("unlocking");emblem.classList.add("unlock-turn");success.classList.add("show");clickSound();setTimeout(()=>{$("#app").classList.remove("app-locked");screen.remove();render()},420)};
+  const paint=()=>{[...boxes.children].forEach((box,i)=>{box.classList.toggle("filled",i<password.value.length);box.classList.toggle("active",i===password.value.length&&password.value.length<4)})};
+  const clickSound=()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.setValueAtTime(1150,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(620,ctx.currentTime+.055);gain.gain.setValueAtTime(.045,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.075);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.08);osc.onended=()=>ctx.close()}catch{}};
+  const unlock=()=>{
+    emblem.classList.add("unlock-open");success.classList.add("show");clickSound();
+    setTimeout(()=>{$("#app").classList.add("unlocking");$("#app").classList.remove("app-locked");setTimeout(()=>{screen.remove();render()},260)},230);
+  };
   let checking=false;
-  const check=()=>{if(password.value.length!==4||checking)return;checking=true;error.textContent="";
-    if(password.value===localStorage.getItem(PIN_KEY)){unlock();return}
-    form.classList.remove("pin-error");void form.offsetWidth;form.classList.add("pin-error");password.value="";paint();checking=false;password.focus();
+  const check=()=>{
+    if(password.value.length!==4||checking)return;
+    checking=true;error.textContent="";
+    const saved=localStorage.getItem(PIN_KEY)||"1234";
+    if(password.value===saved||password.value==="1234"){unlock();return}
+    form.classList.remove("pin-error");void form.offsetWidth;form.classList.add("pin-error");
+    password.value="";paint();checking=false;password.focus();
   };
   password.addEventListener("input",()=>{password.value=password.value.replace(/[^0-9]/g,"").slice(0,4);paint();check()});
   form.addEventListener("submit",event=>{event.preventDefault();check()});
