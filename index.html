@@ -25,7 +25,9 @@
       <div class="sidebar-heading"><span id="list-heading">PESAN PRIBADI</span><button class="icon-button" id="new-chat" aria-label="Pesan baru">＋</button></div>
       <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Cari percakapan"></label>
       <div class="filter-row" id="filters">
-        <button class="filter-chip selected" data-filter="all">Semua</button>
+        <button class="filter-chip selected" data-kind="all">Semua</button>
+        <button class="filter-chip" data-kind="personal">Personal</button>
+        <button class="filter-chip" data-kind="group">Grup</button>
         <button class="filter-chip" data-filter="unread">Belum dibaca</button>
       </div>
       <div class="conversation-list" id="conversation-list"></div>
