@@ -144,3 +144,100 @@
   .mobile-nav-item.create-nav small{margin:0;color:#66766e;}
   .mobile-nav-item.story-nav .nav-glyph{display:none;}
 }
+
+/* Consistent icon system for My PLUITS mobile navigation */
+@media(max-width:760px){
+  .mobile-nav{
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    align-items:center;
+    justify-items:stretch;
+    gap:0;
+    height:calc(66px + env(safe-area-inset-bottom));
+    padding:5px 8px calc(5px + env(safe-area-inset-bottom));
+    background:#fff;
+    border-top:1px solid #e9efeb;
+    box-shadow:0 -4px 16px rgba(28,55,45,.045);
+  }
+  .mobile-nav-item{
+    box-sizing:border-box;
+    width:100%;
+    height:54px;
+    min-width:0;
+    margin:0;
+    padding:4px 1px 3px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:#7d8983;
+    line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mobile-nav-item .nav-icon{
+    display:block;
+    flex:0 0 23px;
+    width:23px;
+    height:23px;
+    margin:0;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.75;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .mobile-nav-item small{
+    display:block;
+    margin:0;
+    padding:0;
+    max-width:100%;
+    overflow:visible;
+    white-space:nowrap;
+    font-size:9px;
+    line-height:12px;
+    letter-spacing:0;
+    font-weight:600;
+    color:inherit;
+  }
+  .mobile-nav-item.active{
+    color:#138f7d;
+    background:#f1f8f5;
+  }
+  .mobile-nav-item.active:before{display:none;content:none;}
+  .mobile-nav-item.active .nav-icon{stroke-width:2;}
+  .mobile-nav-item.create-nav{
+    color:#66756e;
+    background:transparent;
+  }
+  .mobile-nav-item.create-nav .create-nav-icon{
+    box-sizing:border-box;
+    display:grid;
+    place-items:center;
+    width:32px;
+    height:32px;
+    flex:0 0 32px;
+    margin:0;
+    border-radius:11px;
+    background:#159b87;
+    color:#fff;
+    box-shadow:0 3px 8px rgba(21,155,135,.18);
+  }
+  .mobile-nav-item.create-nav .create-nav-icon svg{
+    display:block;
+    width:19px;
+    height:19px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .mobile-nav-item.create-nav small{margin:0;color:#66756e;}
+  .mobile-nav-item.story-nav .nav-glyph{display:none;}
+  .app-shell{padding-bottom:calc(66px + env(safe-area-inset-bottom));}
+}
