@@ -715,3 +715,35 @@ button{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){
  #app.app-locked>:not(.app-lock-screen){transition:none!important}
 }
+
+/* Final lock refinement: reveal the app shell without exposing readable content */
+#app.app-locked>:not(.app-lock-screen){
+  visibility:visible!important;pointer-events:none!important;user-select:none!important;
+  filter:blur(5px) brightness(.72) saturate(.84)!important;opacity:.9!important;
+  transform:scale(1.006);transform-origin:center;
+}
+#app.app-locked .app-lock-screen{
+  background:rgba(7,17,17,.24)!important;
+  -webkit-backdrop-filter:blur(.5px)!important;backdrop-filter:blur(.5px)!important;
+}
+#app.app-locked .app-lock-card{
+  width:min(100%,286px)!important;padding:25px 20px 22px!important;
+  border-radius:23px!important;background:rgba(250,253,251,.91)!important;
+  box-shadow:0 18px 54px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.55) inset!important;
+  -webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;
+}
+#app.app-locked .app-lock-card:before{height:3px!important}
+#app.app-locked .app-lock-card .lock-brand{font-size:20px!important;gap:9px!important;margin-bottom:22px!important}
+#app.app-locked .app-lock-card .lock-brand .brand-mark{width:34px!important;height:34px!important;border-radius:11px 11px 11px 4px!important}
+#app.app-locked .app-lock-card .lock-brand .brand-mark span{width:14px!important;height:14px!important}
+#app.app-locked .app-lock-card .lock-emblem{width:48px!important;height:48px!important;margin-bottom:20px!important;border-radius:16px!important}
+#app.app-locked .app-lock-card .lock-emblem svg{width:24px!important;height:24px!important}
+#app.app-locked .lock-shackle-open{opacity:0;transform-origin:8px 10px;transition:opacity .12s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+#app.app-locked .lock-shackle-closed{opacity:1;transition:opacity .12s ease}
+#app.app-locked .lock-emblem.unlock-open .lock-shackle-closed{opacity:0}
+#app.app-locked .lock-emblem.unlock-open .lock-shackle-open{opacity:1;transform:translate(2px,-2px) rotate(-24deg)}
+#app.app-locked .app-lock-card .pin-boxes{gap:9px!important}
+#app.app-locked .app-lock-card .pin-boxes span{width:43px!important;height:48px!important;border-radius:12px!important}
+#app.app-locked .app-lock-card .lock-error{min-height:9px!important;margin-top:8px!important}
+#app.unlocking>:not(.app-lock-screen){filter:blur(0)!important;opacity:1!important;transform:none!important;transition:filter .32s ease,opacity .32s ease,transform .32s ease}
+@media(max-width:480px){#app.app-locked .app-lock-card{width:min(100%,278px)!important;padding:24px 18px 20px!important}}
