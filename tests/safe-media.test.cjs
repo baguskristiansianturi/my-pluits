@@ -27,5 +27,5 @@ test("file data URLs are restricted to inert document formats", () => {
 
 test("rejects unknown media kinds and oversized URLs", () => {
   assert.equal(safeMediaURL("https://cdn.example.test/a.jpg", "unknown"), "");
-  assert.equal(safeMediaURL("https://cdn.example.test/" + "a".repeat(3_000_001), "image"), "");
+  assert.equal(safeMediaURL("https://cdn.example.test/" + "a".repeat(36_000_001), "image"), "");
 });
