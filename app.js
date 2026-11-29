@@ -83,4 +83,53 @@ $("#send-message").onclick=sendMessage;$("#message-input").addEventListener("key
 $("#home-search")?.addEventListener("input",e=>{state.search=e.target.value;$("#search").value=state.search;renderList();const home=$("#home-conversation-list");home.innerHTML=$("#conversation-list").innerHTML;$$("[data-chat]",home).forEach(b=>b.onclick=()=>openChat(b.dataset.chat))});
 $("#home-filters")?.addEventListener("click",e=>{const k=e.target.closest("[data-kind]");if(k){state.kindFilter=k.dataset.kind;state.filter="all"}const f=e.target.closest("[data-filter]");if(f){state.filter=state.filter==="unread"?"all":"unread"}render()});$("#modal-backdrop").addEventListener("click",e=>{if(e.target.id==="modal-backdrop")closeModal()});$("#composer-plus").addEventListener("click",()=>{const menu=$("#attachment-menu"),open=menu.classList.contains("hidden");menu.classList.toggle("hidden",!open);$("#composer-plus").setAttribute("aria-expanded",String(open))});document.addEventListener("click",e=>{const wrap=$("#composer-plus")?.closest(".composer-attach-wrap");if(wrap&&!wrap.contains(e.target)){$("#attachment-menu").classList.add("hidden");$("#composer-plus").setAttribute("aria-expanded","false")}const a=e.target.closest("[data-action]");if(!a)return;$("#attachment-menu").classList.add("hidden");$("#composer-plus").setAttribute("aria-expanded","false");if(a.dataset.action==="product")productModal();if(a.dataset.action==="attach-image")$("#image-file-input").click();if(a.dataset.action==="attach-file")$("#document-file-input").click()});
 $("#image-file-input").addEventListener("change",e=>{addDeviceAttachment(e.target.files[0]);e.target.value=""});$("#document-file-input").addEventListener("change",e=>{addDeviceAttachment(e.target.files[0]);e.target.value=""});
-render();
+initAppLock();\n
+const APP_LOCK_STORAGE_KEY="my-pluits-device-lock-v1";
+function bytesToBase64(bytes){let binary="";bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary)}
+function base64ToBytes(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0))}
+async function deriveDeviceLockHash(password,salt){
+  const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},material,256);
+  return bytesToBase64(new Uint8Array(bits));
+}
+function initAppLock(){
+  const screen=$("#app-lock-screen"),form=$("#app-lock-form"),password=$("#app-lock-password"),confirm=$("#app-lock-confirm");
+  const title=$("#lock-title"),description=$("#lock-description"),eyebrow=$("#lock-eyebrow"),label=$("#lock-password-label");
+  const confirmWrap=$("#lock-confirm-wrap"),submit=$("#app-lock-submit"),error=$("#app-lock-error");
+  const saved=(()=>{try{return JSON.parse(localStorage.getItem(APP_LOCK_STORAGE_KEY)||"null")}catch{return null}})();
+  const setup=!saved||!saved.salt||!saved.hash;
+  title.textContent=setup?"Buat kata sandi":"Masukkan kata sandi";
+  description.textContent=setup?"Buat kunci untuk membuka My PLUITS di perangkat ini.":"Masukkan kata sandi untuk membuka ruang pesan Anda.";
+  eyebrow.textContent=setup?"PENGAMANAN PERANGKAT":"MY PLUITS TERKUNCI";
+  label.textContent=setup?"Kata sandi baru":"Kata sandi";
+  password.placeholder=setup?"Minimal 4 karakter":"Kata sandi aplikasi";
+  password.autocomplete=setup?"new-password":"current-password";
+  confirmWrap.classList.toggle("hidden",!setup);
+  confirm.required=setup;
+  submit.textContent=setup?"Buat kata sandi":"Buka My PLUITS";
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();error.textContent="";
+    const value=password.value;
+    if(value.length<4){error.textContent="Kata sandi minimal 4 karakter.";password.focus();return}
+    submit.disabled=true;submit.textContent="Memeriksa…";
+    try{
+      if(setup){
+        if(value!==confirm.value){error.textContent="Kedua kata sandi belum sama.";confirm.focus();return}
+        const salt=crypto.getRandomValues(new Uint8Array(16));
+        const hash=await deriveDeviceLockHash(value,salt);
+        localStorage.setItem(APP_LOCK_STORAGE_KEY,JSON.stringify({version:1,algorithm:"PBKDF2-SHA256",iterations:310000,salt:bytesToBase64(salt),hash}));
+      }else{
+        const hash=await deriveDeviceLockHash(value,base64ToBytes(saved.salt));
+        if(hash!==saved.hash){error.textContent="Kata sandi tidak cocok. Coba lagi.";password.value="";password.focus();return}
+      }
+      $("#app").classList.remove("app-locked");
+      screen.remove();
+      render();
+    }catch(e){
+      error.textContent="Pengamanan perangkat tidak dapat dijalankan. Pastikan browser mendukung keamanan perangkat.";
+    }finally{
+      if(document.body.contains(screen)){submit.disabled=false;submit.textContent=setup?"Buat kata sandi":"Buka My PLUITS"}
+    }
+  });
+  password.focus();
+}
