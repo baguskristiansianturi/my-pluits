@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=whatsapp-layout-20261129-1">
+  <link rel="stylesheet" href="./styles.css?v=pro-interface-20261129-2">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -19,11 +19,11 @@
         <span>my <b>PLUITS</b></span>
       </a>
       <div class="space-switch" role="tablist" aria-label="Ruang pesan">
-        <button class="space-tab active" data-space="personal" role="tab" aria-selected="true"><span class="tab-icon">◉</span><span>Personal</span></button>
-        <button class="space-tab" data-space="business" role="tab" aria-selected="false"><span class="tab-icon">▣</span><span>Business</span><span class="lock-dot" id="business-indicator"></span></button>
+        <button class="space-tab active" data-space="personal" role="tab" aria-selected="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg><span>Personal</span></button>
+        <button class="space-tab" data-space="business" role="tab" aria-selected="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span>Business</span><span class="lock-dot" id="business-indicator"></span></button>
       </div>
-      <div class="sidebar-heading"><span id="list-heading">PESAN PRIBADI</span><button class="icon-button" id="new-chat" aria-label="Pesan baru">＋</button></div>
-      <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Cari percakapan"></label>
+      <div class="sidebar-heading"><span id="list-heading">PESAN PRIBADI</span><button class="icon-button" id="new-chat" aria-label="Pesan baru"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <label class="search-box"><svg class="ui-icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Cari percakapan"></label>
       <div class="filter-row" id="filters">
         <button class="filter-chip selected" data-kind="all">Semua</button>
         <button class="filter-chip" data-kind="personal">Personal</button>
@@ -32,8 +32,8 @@
       </div>
       <div class="conversation-list" id="conversation-list"></div>
       <div class="sidebar-bottom">
-        <button class="nav-row" data-view="contacts"><span>♧</span> Kontak <span class="nav-count" id="contact-count">0</span></button>
-        <button class="nav-row" data-view="settings"><span>⚙</span> Pengaturan</button>
+        <button class="nav-row" data-view="contacts"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M17 8h4M19 6v4M17 15a4 4 0 0 1 3.5 4"/></svg> Kontak <span class="nav-count" id="contact-count">0</span></button>
+        <button class="nav-row" data-view="settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.5-2.6 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.5-2.6 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h3l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.5 2.6-1.4 1.1a7 7 0 0 1 0 1.7Z"/></svg> Pengaturan</button>
         <div class="profile-mini"><div class="avatar avatar-self">BK</div><div class="profile-copy"><b>Bagus Kristian</b><small>@bagusks</small></div><button class="icon-button" data-view="profile" aria-label="Profil">···</button></div>
       </div>
     </aside>
@@ -41,7 +41,7 @@
     <main class="main-panel">
       <header class="mobile-header">
         <a class="brand" href="#"><span class="brand-mark"><span></span></span><span>my <b>PLUITS</b></span></a>
-        <button class="icon-button" id="mobile-search" aria-label="Cari">⌕</button>
+        <button class="icon-button" id="mobile-search" aria-label="Cari"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
       </header>
       <section class="welcome-state" id="welcome-state">
         <div class="welcome-art"><div class="art-bubble bubble-one">✦</div><div class="art-bubble bubble-two">•••</div><div class="art-phone"><div class="phone-mark"><span></span></div><div class="phone-line"></div><div class="phone-line short"></div><div class="phone-reply"></div></div></div>
@@ -49,7 +49,7 @@
         <p>Pilih percakapan untuk mulai terhubung. Semua komunikasi PLUITS hadir dalam satu tempat.</p>
         <div class="home-chat-panel">
           <div class="home-chat-heading"><h2>Chat</h2><button class="primary-button" id="start-chat">Pesan baru <span>＋</span></button></div>
-          <label class="home-search-box"><span>⌕</span><input id="home-search" type="search" placeholder="Cari atau mulai chat baru"></label>
+          <label class="home-search-box"><svg class="ui-icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="home-search" type="search" placeholder="Cari atau mulai chat baru"></label>
           <div class="home-filter-row" id="home-filters"><button class="home-filter-chip selected" data-kind="all">Semua</button><button class="home-filter-chip" data-filter="unread">Belum dibaca</button><button class="home-filter-chip" data-kind="group">Grup</button></div>
           <div id="home-conversation-list" class="home-conversation-list"></div>
         </div>
@@ -90,6 +90,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
   </div>
-  <script src="./app.js?v=chat-experience-20261129-4"></script>
+  <script src="./app.js?v=pro-interface-20261129-2"></script>
 </body>
 </html>
