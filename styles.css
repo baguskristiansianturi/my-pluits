@@ -627,3 +627,29 @@ button{ -webkit-tap-highlight-color:transparent }
 .story-fullscreen-modal .story-viewer-bottom{flex:0 0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}
 .message-bubble{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:760px){.story-fullscreen-backdrop,.story-fullscreen-modal{width:100vw!important;height:100dvh!important;max-height:100dvh!important}.story-fullscreen-modal .story-viewer-content{padding:8px!important}}
+
+/* Minimal premium PIN gate */
+.app-lock-screen{background:linear-gradient(155deg,#f5faf8 0%,#eef5f2 100%);padding:20px}
+.app-lock-card{position:relative;width:min(100%,340px);padding:34px 26px 30px;border:1px solid rgba(220,234,228,.9);border-radius:28px;background:rgba(255,255,255,.96);box-shadow:0 24px 80px rgba(20,55,46,.12);text-align:center}
+.app-lock-card .lock-brand,.app-lock-card .lock-eyebrow,.app-lock-card #lock-title,.app-lock-card .lock-description,.app-lock-card .lock-footnote{display:none!important}
+.lock-emblem{width:62px;height:62px;margin:0 auto 30px;display:grid;place-items:center;border-radius:21px;background:#e9f7f2;color:#159b83;transition:transform .42s cubic-bezier(.2,.8,.2,1),background .3s}
+.lock-emblem svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lock-emblem.unlock-turn{transform:rotate(360deg) scale(.82);background:#d9f5e9;color:#0b9b70}
+.lock-pin-form{position:relative;text-align:center}
+.pin-boxes{display:flex;justify-content:center;gap:9px;width:100%;cursor:text}
+.pin-boxes span{position:relative;display:block;width:39px;height:48px;border:1.5px solid #dce7e2;border-radius:12px;background:#fbfdfc;transition:border-color .16s,background .16s,transform .16s,box-shadow .16s}
+.pin-boxes span.active{border-color:#159b83;box-shadow:0 0 0 3px rgba(21,155,131,.09)}
+.pin-boxes span.filled{border-color:#159b83;background:#eaf7f2}
+.pin-boxes span.filled:after{content:"";position:absolute;width:9px;height:9px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#159b83}
+.pin-hidden-input{position:absolute!important;inset:0!important;width:100%!important;height:50px!important;opacity:0!important;cursor:text!important;padding:0!important;border:0!important}
+.lock-error{min-height:17px;margin:12px 0 0;color:#d44d55;font-size:11px;text-align:center}
+.lock-success{position:absolute;left:50%;top:50%;width:48px;height:48px;display:grid;place-items:center;transform:translate(-50%,-15%) scale(.35);opacity:0;pointer-events:none}
+.lock-success.show{animation:pinSuccess .38s cubic-bezier(.2,.8,.2,1) forwards}
+.lock-success svg{position:relative;z-index:2;width:22px;height:22px;fill:none;stroke:#0b9b70;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.success-orbit{position:absolute;inset:0;border:2px solid #8bd9b9;border-radius:50%;animation:orbitRoll .42s ease-out}
+@keyframes pinSuccess{to{transform:translate(-50%,-15%) scale(1);opacity:1}}
+@keyframes orbitRoll{from{transform:rotate(-120deg) scale(.55);opacity:0}to{transform:rotate(360deg) scale(1);opacity:1}}
+.pin-error .pin-boxes{animation:pinShake .28s ease}
+@keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:480px){.app-lock-card{width:min(100%,330px);padding:32px 20px 28px;border-radius:26px}.pin-boxes{gap:8px}.pin-boxes span{width:38px;height:47px}}
+@media(prefers-reduced-motion:reduce){.lock-emblem,.pin-boxes span,.lock-success,.success-orbit{animation:none!important;transition:none!important}}
