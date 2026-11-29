@@ -7,6 +7,7 @@
 
   function safeMediaURL(value, kind) {
     if (typeof value !== "string" || value.length === 0 || value.length > 36_000_000) return "";
+    if (!["image", "video", "file"].includes(kind)) return "";
     const url = value.trim();
     if (!url || /[\u0000-\u0020"'<>\\]/.test(url)) return "";
 
