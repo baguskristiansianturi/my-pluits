@@ -31,6 +31,7 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           node tests/responsive-smoke.cjs
+          node tests/navigation-smoke.cjs
 
   frontend-security-tests:
     name: Frontend security regression tests
