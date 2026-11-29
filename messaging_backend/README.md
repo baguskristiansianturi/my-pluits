@@ -7,7 +7,7 @@ This is the first independently buildable Erlang/OTP service boundary for My PLU
 - OTP application and supervised Cowboy HTTP listener.
 - `GET /health` readiness response.
 - `/ws` WebSocket handshake with origin allowlist.
-- First WebSocket frame must carry a short-lived HS256 JWT with `sub`, `iss`, `aud`, `exp` and `messaging:connect` scope.
+- First WebSocket frame carries the existing PLUITS Go opaque access token. Erlang validates it by calling `GET /v1/identity/me` over verified HTTPS; Go remains the source of truth for session expiry and revocation.
 - Authenticated `ping` / `pong` for connection testing.
 
 ## Deliberate limitations
@@ -16,7 +16,7 @@ This is the first independently buildable Erlang/OTP service boundary for My PLU
 - No message persistence, offline queue, group fan-out, push notification, media storage or E2EE is implemented.
 - Never expose this as a production chat service until authorization, persistence, rate limits, monitoring, TLS, backups and security review are complete.
 - The JWT secret must be a strong secret supplied by the deployment environment. Never commit it to Git.
-- Configure `PLUITS_JWT_ISSUER`, `PLUITS_JWT_AUDIENCE`, `PLUITS_JWT_HS256_SECRET`, and comma-separated `PLUITS_ALLOWED_ORIGINS`.
+- Configure `PLUITS_CORE_API_URL` (HTTPS URL of the deployed Go Core API) and comma-separated `PLUITS_ALLOWED_ORIGINS`. The Go API must be deployed and `/v1/identity/me` must be reachable from the Erlang host.
 
 ## Local build
 
@@ -45,7 +45,7 @@ docker build -f messaging_backend/Dockerfile -t my-pluits-messaging messaging_ba
 docker run --rm -p 8080:8080 my-pluits-messaging
 ```
 
-Without JWT environment variables, health reports WebSocket authentication as unconfigured and WebSocket authentication fails closed.
+Without `PLUITS_CORE_API_URL`, health reports the identity adapter as unconfigured and WebSocket authentication fails closed. Access tokens are never logged or stored by Erlang.
 
 
 ## Hosting and costs

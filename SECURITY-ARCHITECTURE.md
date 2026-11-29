@@ -20,12 +20,12 @@ Status: architecture direction and initial Erlang service scaffold. This is not 
 
 ## Go and Erlang integration
 
-- Go owns account identity and issues short-lived signed tokens for authenticated users/devices.
-- Erlang validates the token signature, issuer, audience, expiry and messaging scope before accepting a WebSocket session.
+- Go owns account identity and issues short-lived opaque access tokens for authenticated users/devices.
+- Erlang forwards the opaque Go access token to `GET /v1/identity/me` over verified HTTPS before accepting a WebSocket session. Go remains authoritative for token hashing, expiry and immediate revocation; Erlang does not create a second account/session system.
 - Use TLS for HTTP/WebSocket transport. Enforce origin allowlists for browser clients, rate limits, token rotation/revocation strategy and per-conversation authorization.
 - Service-to-service events use versioned contracts and authenticated transport. Never trust a client-supplied user ID.
 - Erlang must not own Wallet balances or perform ledger mutations. Wallet operations go through the Go Wallet service with idempotency keys and double-entry ledger semantics.
-- The initial Erlang scaffold exposes health and an authenticated WebSocket handshake/ping. It deliberately does not route chat messages until Go identity, contact and conversation authorization are integrated.
+- The initial Erlang scaffold exposes health and a WebSocket handshake/ping authenticated by Go session introspection. It deliberately does not route chat messages until Go contact and conversation authorization are integrated.
 
 ## Personal-message cryptography
 
@@ -58,7 +58,7 @@ Status: architecture direction and initial Erlang service scaffold. This is not 
 ## Phased delivery
 
 1. Device-local lock and honest prototype boundary.
-2. Go identity/auth/device tokens and PostgreSQL migrations.
+2. Go identity/session introspection and PostgreSQL-backed account/device authorization.
 3. Erlang WebSocket gateway with authenticated sessions, connection supervision and presence.
 4. Message authorization, persistence, receipts and offline encrypted-envelope queue.
 5. Client-side Signal Protocol integration and multi-device/group lifecycle.

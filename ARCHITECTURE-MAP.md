@@ -52,7 +52,7 @@ PLUITS Core (Go)
   ├── Wallet and ledger (separate financial service boundary)
   ├── Social
   └── Marketplace
-          │ signed service tokens + versioned API/events
+          │ Go opaque access-token introspection + versioned API/events
           ▼
 My PLUITS Messaging (Erlang/OTP)
   ├── WebSocket gateway

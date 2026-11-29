@@ -95,3 +95,7 @@ The early-pilot envelope must be recalculated after choosing the Go Core host an
 - No user message is being stored by this Erlang service yet.
 
 The next deployable milestone is a free/low-cost integration environment with Go-issued short-lived tokens, a durable data plan and end-to-end WebSocket authorization. Only then should we enable message routing.
+
+## Integration note — existing PLUITS Go Core
+
+The main repository `baguskristiansianturi/pluits` already contains a Go identity API with opaque access tokens (random bearer tokens; only SHA-256 hashes are persisted) and `GET /v1/identity/me`. The Erlang gateway is designed to introspect those existing tokens over HTTPS rather than introduce a second JWT/session authority. The Go backend README currently says no production host/domain has been provisioned, so the Erlang identity adapter cannot be enabled until that Go API is deployed and reachable.

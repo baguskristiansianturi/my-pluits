@@ -3,14 +3,12 @@
 -export([init/2]).
 
 init(Req0, State) ->
-    AuthConfigured = configured("PLUITS_JWT_HS256_SECRET")
-        andalso configured("PLUITS_JWT_ISSUER")
-        andalso configured("PLUITS_JWT_AUDIENCE"),
+    IdentityConfigured = configured("PLUITS_CORE_API_URL"),
     Body = jsx:encode(#{
         <<"status">> => <<"ok">>,
         <<"service">> => <<"my-pluits-messaging">>,
         <<"version">> => <<"0.1.0">>,
-        <<"websocket_auth_configured">> => AuthConfigured,
+        <<"identity_api_configured">> => IdentityConfigured,
         <<"messaging_routes_enabled">> => false
     }),
     Req = cowboy_req:reply(200, #{

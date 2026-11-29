@@ -3,5 +3,5 @@
   {vsn, "0.1.0"},
   {registered, [my_pluits_messaging_sup]},
   {mod, {my_pluits_messaging_app, []}},
-  {applications, [kernel, stdlib, crypto, cowboy, jsx]},
+  {applications, [kernel, stdlib, crypto, public_key, ssl, inets, cowboy, jsx]},
   {env, [{port, 8080}]}]}.
