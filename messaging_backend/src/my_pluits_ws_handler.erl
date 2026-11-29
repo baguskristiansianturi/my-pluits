@@ -22,7 +22,13 @@ websocket_handle({text, Payload}, State = #{authenticated := false}) ->
             case verify_token(Token) of
                 {ok, AccountId} ->
                     Reply = jsx:encode(#{<<"type">> => <<"ready">>, <<"account_id">> => AccountId}),
-                    {reply, {text, Reply}, State#{authenticated => true, user_id => AccountId, access_token => Token}};
+                    CheckRef = erlang:send_after(30000, self(), revalidate_session),
+                    {reply, {text, Reply}, State#{
+                        authenticated => true,
+                        user_id => AccountId,
+                        access_token => Token,
+                        session_check_ref => CheckRef
+                    }};
                 {error, invalid_session} ->
                     {reply, {close, 4001, <<"invalid_session">>}, State};
                 {error, _Reason} ->
@@ -85,11 +91,30 @@ websocket_handle({text, Payload}, State = #{authenticated := true}) ->
 websocket_handle(_Frame, State) ->
     {ok, State}.
 
+%% Revalidate the authoritative Go session while a WebSocket stays open.
+%% This bounds the time a revoked/expired token can keep an established socket.
+websocket_info(revalidate_session,
+               State = #{authenticated := true, access_token := Token, user_id := CurrentId}) ->
+    case verify_token(Token) of
+        {ok, CurrentId} ->
+            CheckRef = erlang:send_after(30000, self(), revalidate_session),
+            {ok, State#{session_check_ref => CheckRef}};
+        {ok, _DifferentAccount} ->
+            {reply, {close, 4001, <<"identity_changed">>}, State};
+        {error, invalid_session} ->
+            {reply, {close, 4001, <<"invalid_session">>}, State};
+        {error, _Reason} ->
+            %% Fail closed: do not keep a socket alive when identity cannot be verified.
+            {reply, {close, 1013, <<"identity_service_unavailable">>}, State}
+    end;
 websocket_info(_Info, State) ->
     {ok, State}.
 
-terminate(_Reason, _PartialReq, _State) ->
-    ok.
+terminate(_Reason, _PartialReq, State) ->
+    case maps:get(session_check_ref, State, undefined) of
+        undefined -> ok;
+        TimerRef -> erlang:cancel_timer(TimerRef), ok
+    end.
 
 decode_json(Payload) ->
     try {ok, jsx:decode(Payload, [return_maps])}
