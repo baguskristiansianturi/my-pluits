@@ -34,7 +34,7 @@ Run the release:
 _build/default/rel/my_pluits_messaging/bin/my_pluits_messaging foreground
 ```
 
-The service listens on `0.0.0.0:PORT` (default 8080).
+The service listens on `0.0.0.0:PORT` (uses the host-provided `PORT`, default 8080).
 
 ## Docker
 
