@@ -239,7 +239,7 @@
     readStoredCredential().then((saved) => {
       credential = saved;
       if (!credential) {
-        setMessage("Buat PIN empat angka untuk mengunci tampilan aplikasi.", true);
+        setMessage("Masukkan PIN 4 angka pilihanmu. Contoh: 1234. Setelah itu, ulangi PIN yang sama untuk konfirmasi. Ini hanya kunci lokal perangkat.", true);
         forgot.hidden = true;
       }
       paint();
