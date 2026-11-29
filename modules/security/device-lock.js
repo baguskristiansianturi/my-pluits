@@ -202,18 +202,22 @@
     });
     boxes.addEventListener("click", () => password.focus());
 
-    forgot.addEventListener("click", () => {
-      form.hidden = true;
-      forgot.hidden = true;
-      recovery.hidden = false;
-      $("#recovery-code-step").hidden = true;
-      $("#recovery-new-pin-step").hidden = true;
-      contact.hidden = true;
-      $("#recovery-send").hidden = true;
-      $$(".recovery-method").forEach((button) => { button.disabled = true; });
-      $("#recovery-intro").textContent = "Pemulihan melalui SMS/email belum aktif karena akun PLUITS dan server autentikasi belum terhubung. Jangan masukkan kode apa pun di sini.";
-      feedback.className = "recovery-feedback";
-      feedback.textContent = "PIN ini hanya kunci lokal pada browser/perangkat, bukan autentikasi akun PLUITS.";
+    forgot.addEventListener("click", async () => {
+      try {
+        // Prototype-only recovery: reset the local device lock to the published
+        // test PIN. This is not PLUITS account recovery or server authentication.
+        await saveNewPin("1234");
+        firstSetupPin = null;
+        password.value = "";
+        recovery.hidden = true;
+        form.hidden = false;
+        forgot.hidden = false;
+        setMessage("Akses akun uji lokal dipulihkan. Masukkan PIN 1234 untuk melanjutkan.", true);
+        paint();
+        password.focus();
+      } catch (_) {
+        setMessage("Akses uji tidak dapat dipulihkan di browser ini. Pastikan browser mendukung Web Crypto melalui HTTPS.");
+      }
     });
     $("#recovery-back").addEventListener("click", () => {
       recovery.hidden = true;
@@ -236,11 +240,13 @@
       feedback.className = "recovery-feedback error";
     });
 
-    readStoredCredential().then((saved) => {
+    readStoredCredential().then(async (saved) => {
       credential = saved;
       if (!credential) {
-        setMessage("Masukkan PIN 4 angka pilihanmu. Contoh: 1234. Setelah itu, ulangi PIN yang sama untuk konfirmasi. Ini hanya kunci lokal perangkat.", true);
-        forgot.hidden = true;
+        // One pre-provisioned local test profile so the owner can enter without
+        // a live Go identity server. The PIN is intentionally demo-only.
+        await saveNewPin("1234");
+        setMessage("Akun uji lokal: Bagus Kristian (@bagusks). PIN masuk: 1234. Ini bukan login akun PLUITS.", true);
       }
       paint();
       setTimeout(() => password.focus(), 80);
