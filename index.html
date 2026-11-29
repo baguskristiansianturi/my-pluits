@@ -58,11 +58,11 @@
       </section>
       <section class="workspace-view hidden" id="workspace-view"></section>
     </main>
-    <nav class="mobile-nav">
-      <button class="mobile-nav-item active" data-mobile="chats"><span>▤</span><small>Pesan</small></button>
-      <button class="mobile-nav-item" data-mobile="contacts"><span>♧</span><small>Kontak</small></button>
-      <button class="mobile-nav-item" data-mobile="business"><span>▣</span><small>Bisnis</small></button>
-      <button class="mobile-nav-item" data-mobile="settings"><span>⚙</span><small>Pengaturan</small></button>
+    <nav class="mobile-nav" aria-label="Navigasi utama">
+      <button class="mobile-nav-item active" data-mobile="chats" aria-label="Chat"><span class="nav-glyph">▤</span><small>Chat</small></button>
+      <button class="mobile-nav-item story-nav" data-mobile="story" aria-label="Story"><span class="nav-glyph">＋</span><small>Story</small></button>
+      <button class="mobile-nav-item" data-mobile="calls" aria-label="Panggilan"><span class="nav-glyph">⌕</span><small>Panggilan</small></button>
+      <button class="mobile-nav-item" data-mobile="profile" aria-label="Profil"><span class="nav-glyph profile-glyph">BK</span><small>Profil</small></button>
     </nav>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
