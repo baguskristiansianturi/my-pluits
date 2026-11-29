@@ -50,6 +50,20 @@ jobs:
           rebar3 compile
           rebar3 eunit
           rebar3 release
+      - name: Smoke test Erlang health endpoint
+        working-directory: messaging_backend
+        run: |
+          ./_build/default/rel/my_pluits_messaging/bin/my_pluits_messaging foreground > /tmp/my-pluits-messaging.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8080/health > /tmp/my-pluits-health.json; then
+              break
+            fi
+            sleep 1
+          done
+          cat /tmp/my-pluits-health.json
+          grep -q '"status":"ok"' /tmp/my-pluits-health.json
   deploy:
     environment:
       name: github-pages

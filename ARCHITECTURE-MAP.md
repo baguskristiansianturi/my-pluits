@@ -66,7 +66,7 @@ PostgreSQL ── service-owned schemas, migrations and backup policies
 Signal Protocol ── client devices only; server relays ciphertext
 ```
 
-The Erlang service must validate signed short-lived service/user tokens and must not invent identity or wallet balances. Personal and Business authorization policies remain separate. No service may update Wallet balances directly except the Wallet service.
+The Erlang service must introspect short-lived opaque Go access tokens over verified HTTPS and must not invent identity or wallet balances. Personal and Business authorization policies remain separate. No service may update Wallet balances directly except the Wallet service.
 
 ## Current code boundaries
 
@@ -126,7 +126,7 @@ messaging_backend/
 4. Establish shared design tokens and component contracts.
 5. Extract one low-coupling feature at a time and verify mobile/desktop.
 6. Build Erlang service independently; keep unauthenticated messaging disabled.
-7. Connect Go identity and signed tokens before enabling message routing.
+7. Connect Go identity-token introspection and contact/conversation authorization before enabling message routing.
 8. Add persistence, media storage, client E2EE and production operations only after security review.
 
 ## Responsive verification matrix
