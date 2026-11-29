@@ -749,7 +749,7 @@ button{ -webkit-tap-highlight-color:transparent }
 @media(max-width:480px){#app.app-locked .app-lock-card{width:min(100%,278px)!important;padding:24px 18px 20px!important}}
 
 /* PIN recovery: compact, mobile-first verification journey */
-#app-lock-form .forgot-pin-link{display:block;margin:12px auto 0;padding:5px 10px;border:0;background:transparent;color:#278b75;font:600 13px inherit;cursor:pointer}
+#app-lock-screen .forgot-pin-link{display:block;margin:12px auto 0;padding:5px 10px;border:0;background:transparent;color:#278b75;font:600 13px inherit;cursor:pointer}
 #app-lock-form .forgot-pin-link:active{opacity:.7}
 .pin-recovery{width:100%;text-align:left;animation:recovery-in .22s ease both}
 .pin-recovery[hidden],.pin-recovery [hidden]{display:none!important}
