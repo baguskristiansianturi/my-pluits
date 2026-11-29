@@ -10,7 +10,8 @@
     const url = value.trim();
     if (!url || /[\u0000-\u0020"'<>\\]/.test(url)) return "";
 
-    if (url.length > 8192 && !url.startsWith("data:")) return "";\n    if (/^https:\/\//i.test(url)) return url;
+    if (url.length > 8192 && !url.startsWith("data:")) return "";
+    if (/^https:\/\//i.test(url)) return url;
     if (/^blob:https:\/\//i.test(url) || /^blob:http:\/\/localhost(?::\d+)?\//i.test(url)) return url;
 
     const base64 = "[a-z0-9+/]+={0,2}";
