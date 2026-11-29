@@ -55,3 +55,92 @@
 .mobile-nav-item.create-nav small{margin-top:-1px;}
 .mobile-nav-item.active .nav-icon{stroke-width:2.3;}
 .mobile-nav-item.active small{font-weight:800;}
+
+/* Final mobile navigation layout */
+@media(max-width:760px){
+  .app-shell{padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+  .mobile-nav{
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    align-items:center;
+    justify-items:stretch;
+    gap:0;
+    height:calc(64px + env(safe-area-inset-bottom));
+    padding:5px 8px calc(5px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.98);
+    border-top:1px solid #edf1ee;
+    box-shadow:0 -5px 18px rgba(28,55,45,.045);
+  }
+  .mobile-nav-item{
+    box-sizing:border-box;
+    position:relative;
+    width:100%;
+    height:52px;
+    min-width:0;
+    margin:0;
+    padding:5px 1px 3px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:#87938d;
+    line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mobile-nav-item .nav-icon{
+    display:block;
+    flex:0 0 22px;
+    width:22px;
+    height:22px;
+    margin:0;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .mobile-nav-item small{
+    display:block;
+    max-width:100%;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:clip;
+    font-size:9px;
+    line-height:12px;
+    letter-spacing:0;
+    font-weight:600;
+  }
+  .mobile-nav-item.active{color:#159b87;background:#f2faf7;}
+  .mobile-nav-item.active:before{display:none;content:none;}
+  .mobile-nav-item.active .nav-icon{stroke-width:2.15;}
+  .mobile-nav-item.create-nav{color:#159b87;background:transparent;}
+  .mobile-nav-item.create-nav .create-nav-icon{
+    box-sizing:border-box;
+    width:31px;
+    height:31px;
+    flex:0 0 31px;
+    margin:0;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    background:#159b87;
+    color:#fff;
+    box-shadow:0 3px 8px rgba(21,155,135,.2);
+  }
+  .mobile-nav-item.create-nav .create-nav-icon svg{
+    display:block;
+    width:19px;
+    height:19px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2.1;
+    stroke-linecap:round;
+  }
+  .mobile-nav-item.create-nav small{margin:0;color:#66766e;}
+  .mobile-nav-item.story-nav .nav-glyph{display:none;}
+}
