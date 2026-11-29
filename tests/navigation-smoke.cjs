@@ -11,11 +11,9 @@ const { chromium } = require("playwright");
       page.on("pageerror", error => failures.push(`${viewport.width}px JavaScript: ${error.message}`));
       await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
 
-      // Fresh browser: provision the documented local test PIN, then confirm it.
-      const pin = page.locator("#app-lock-password");
-      await pin.fill("1234");
-      await page.waitForFunction(() => document.querySelector("#app-lock-error")?.textContent.includes("Ulangi PIN"));
-      await pin.fill("1234");
+      // Wait until the device-lock module has provisioned its local test PIN.
+      await page.waitForFunction(() => document.querySelector("#app-lock-error")?.textContent.includes("Akun uji lokal"), { timeout: 8000 });
+      await page.locator("#app-lock-password").fill("1234");
       await page.waitForFunction(() => !document.querySelector("#app-lock-screen"), { timeout: 8000 });
 
       const listSelector = viewport.width <= 760 ? "#home-conversation-list .conversation-item" : "#conversation-list .conversation-item";
