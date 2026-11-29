@@ -653,3 +653,22 @@ button{ -webkit-tap-highlight-color:transparent }
 @keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media(max-width:480px){.app-lock-card{width:min(100%,330px);padding:32px 20px 28px;border-radius:26px}.pin-boxes{gap:8px}.pin-boxes span{width:38px;height:47px}}
 @media(prefers-reduced-motion:reduce){.lock-emblem,.pin-boxes span,.lock-success,.success-orbit{animation:none!important;transition:none!important}}
+
+/* PLUITS-branded launch gate */
+.app-lock-screen{background:radial-gradient(ellipse at 50% 16%,#e6f5ef 0%,#f3f8f5 38%,#edf3f0 100%);padding:22px}
+.app-lock-card{position:relative;width:min(100%,360px);padding:38px 30px 35px;border:1px solid rgba(215,232,224,.95);border-radius:30px;background:rgba(255,255,255,.97);box-shadow:0 28px 90px rgba(23,58,48,.13),0 3px 12px rgba(23,58,48,.04);text-align:center;overflow:hidden}
+.app-lock-card:before{content:"";display:block;position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#0d8f7d,#25b79e,#8bd9bc)}
+.app-lock-card .lock-brand{display:flex!important;align-items:center;justify-content:center;gap:11px;margin:0 auto 36px;color:#203b35;font-size:23px;font-weight:650;letter-spacing:-.9px;font-family:inherit}
+.app-lock-card .lock-brand b{font-weight:850;letter-spacing:-.8px;color:#128f7c}
+.app-lock-card .lock-brand .brand-mark{width:42px;height:42px;border-radius:14px 14px 14px 5px;box-shadow:0 7px 18px rgba(17,151,131,.2)}
+.app-lock-card .lock-brand .brand-mark span{width:17px;height:17px;border-width:3.5px}
+.app-lock-card .lock-emblem{width:58px;height:58px;margin:0 auto 25px;border-radius:19px;background:linear-gradient(145deg,#eff9f5,#e3f4ed);box-shadow:inset 0 0 0 1px #dcefe7;color:#168f7b}
+.app-lock-card .lock-emblem svg{width:27px;height:27px}
+.app-lock-card .pin-boxes{gap:12px}
+.app-lock-card .pin-boxes span{width:52px;height:58px;border-radius:15px;border:1.5px solid #dce8e2;background:#fbfdfc;box-shadow:0 2px 5px rgba(24,60,48,.025)}
+.app-lock-card .pin-boxes span.active{border-color:#159b83;box-shadow:0 0 0 4px rgba(21,155,131,.09)}
+.app-lock-card .pin-boxes span.filled{background:#edf8f3;border-color:#159b83}
+.app-lock-card .pin-boxes span.filled:after{width:10px;height:10px;background:#128f7c}
+.app-lock-card .lock-error{min-height:16px;margin-top:13px}
+.app-lock-card .lock-success{top:50%;width:54px;height:54px}
+@media(max-width:480px){.app-lock-card{width:min(100%,350px);padding:36px 24px 32px;border-radius:28px}.app-lock-card .lock-brand{margin-bottom:34px;font-size:22px}.app-lock-card .lock-brand .brand-mark{width:40px;height:40px}.app-lock-card .pin-boxes{gap:10px}.app-lock-card .pin-boxes span{width:49px;height:55px}}
