@@ -672,3 +672,46 @@ button{ -webkit-tap-highlight-color:transparent }
 .app-lock-card .lock-error{min-height:16px;margin-top:13px}
 .app-lock-card .lock-success{top:50%;width:54px;height:54px}
 @media(max-width:480px){.app-lock-card{width:min(100%,350px);padding:36px 24px 32px;border-radius:28px}.app-lock-card .lock-brand{margin-bottom:34px;font-size:22px}.app-lock-card .lock-brand .brand-mark{width:40px;height:40px}.app-lock-card .pin-boxes{gap:10px}.app-lock-card .pin-boxes span{width:49px;height:55px}}
+
+/* Lock screen: keep the real My PLUITS interface visible as a blurred backdrop */
+#app.app-locked{isolation:isolate;min-height:100dvh;overflow:hidden}
+#app.app-locked>:not(.app-lock-screen){
+  visibility:visible!important;
+  pointer-events:none!important;
+  user-select:none!important;
+  filter:blur(9px) brightness(.56) saturate(.72)!important;
+  opacity:.82!important;
+  transform:scale(1.012);
+  transform-origin:center;
+}
+#app.app-locked .app-lock-screen{
+  position:fixed;inset:0;z-index:10000;
+  display:grid;place-items:center;
+  padding:22px;
+  background:rgba(9,19,20,.42);
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}
+#app.app-locked .app-lock-card{
+  width:min(100%,350px);
+  padding:36px 26px 31px;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:28px;
+  background:rgba(250,253,251,.94);
+  box-shadow:0 28px 90px rgba(0,0,0,.28),0 2px 12px rgba(255,255,255,.12) inset;
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+#app.app-locked .app-lock-card:before{height:4px;opacity:.92}
+#app.app-locked .app-lock-card .lock-brand{margin-bottom:30px}
+#app.app-locked .app-lock-card .lock-emblem{margin-bottom:23px}
+#app.app-locked .app-lock-card .pin-boxes span{background:rgba(255,255,255,.84)}
+#app.app-locked .app-lock-card .pin-boxes span.filled{background:#e7f5ef}
+#app.app-locked.unlocking>:not(.app-lock-screen){filter:blur(0)!important;opacity:1!important;transform:none;transition:filter .38s ease,opacity .38s ease,transform .38s ease}
+@media(max-width:480px){
+ #app.app-locked .app-lock-screen{padding:18px}
+ #app.app-locked .app-lock-card{width:min(100%,340px);padding:34px 23px 29px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app.app-locked>:not(.app-lock-screen){transition:none!important}
+}
