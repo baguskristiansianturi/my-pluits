@@ -788,3 +788,25 @@ button{ -webkit-tap-highlight-color:transparent }
 .chat-option{width:100%;border:0;border-radius:10px;background:#fff;text-align:left;padding:13px 12px;color:#31463e;font-size:13px;font-weight:550;cursor:pointer}
 .chat-option:hover{background:#f3f7f4}
 .chat-option.danger{color:#b44d4d}
+
+/* Conversation header call controls: always visible and individually tappable */
+.app-shell.chat-open .header-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto;margin-left:auto}
+.app-shell.chat-open .header-actions button{width:39px;height:39px;min-width:39px;flex:0 0 39px;border:0;border-radius:50%;background:transparent;color:#52665e;display:grid;place-items:center;padding:0}
+.app-shell.chat-open .header-actions button:active{background:#eaf3ef}
+.app-shell.chat-open .header-actions .ui-icon{width:21px;height:21px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.app-shell.chat-open .header-actions .more-icon{fill:currentColor;stroke:none}
+.call-preview{text-align:center;padding:16px 4px 8px}
+.call-preview-close{position:absolute;right:18px;top:16px}
+.call-preview-avatar{display:flex;justify-content:center;margin:20px auto 13px}
+.call-preview-avatar .avatar{width:76px;height:76px;font-size:20px}
+.call-preview h2{font-size:20px;margin:0 0 8px;color:#213b32}
+.call-preview-type{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;font-weight:650;color:#278a75}
+.call-screen-icon{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.call-preview-status{margin:22px 0 8px;font-size:13px;font-weight:700;color:#425b51}
+.call-preview-note{max-width:300px;margin:0 auto 22px;color:#89958f;font-size:11px;line-height:1.6}
+.call-end-button{border:0;border-radius:24px;background:#d94d55;color:#fff;font-size:13px;font-weight:700;padding:12px 35px}
+@media(max-width:760px){
+ .app-shell.chat-open .header-actions{gap:1px}
+ .app-shell.chat-open .header-actions button{width:37px;height:38px;min-width:37px;flex-basis:37px}
+ .app-shell.chat-open .header-actions .ui-icon{width:20px;height:20px}
+}
