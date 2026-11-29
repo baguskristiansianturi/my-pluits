@@ -17,11 +17,15 @@ My PLUITS remains a browser prototype for UX validation. It is not yet a signed 
 
 ### CI evidence
 
-- Full-history Gitleaks scan: passed on the latest completed security run.
+- Full-history Gitleaks scan: passed.
 - Trivy filesystem / configuration scan: passed.
 - JavaScript CodeQL: passed.
 - Media URL regression tests: passed.
-- Latest deployment pipeline: frontend artifact build passed; Erlang integration test compiled and passed, but the full workflow was canceled during its Docker/deploy portion by overlapping Pages workflow runs. A clean main-branch run is required before declaring the latest commit deployed.
+- Playwright responsive smoke test: passed at 11 viewport sizes from 320 px to 1280 px.
+- Erlang integration compile/EUnit, Docker image build and HTTP/WebSocket smoke tests: passed.
+- Latest UI runtime commit `9b639ead89414eace05bbe0f3309f87ed4bf4f32` was deployed successfully to GitHub Pages. The subsequent `48a97de2602bda71536431fe92dbdb2145b9e907` commit adds test/CI coverage, not a UI runtime change.
+
+Live prototype: https://baguskristiansianturi.github.io/my-pluits/
 
 ## Important production blockers
 
