@@ -5,10 +5,6 @@ on:
     paths:
       - 'messaging_backend/**'
       - '.github/workflows/erlang-backend.yml'
-  pull_request:
-    paths:
-      - 'messaging_backend/**'
-      - '.github/workflows/erlang-backend.yml'
   workflow_dispatch:
 permissions:
   contents: read

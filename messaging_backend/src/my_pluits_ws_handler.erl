@@ -5,18 +5,18 @@
 init(Req, State) ->
     case origin_allowed(cowboy_req:header(<<"origin">>, Req)) of
         true -> {cowboy_websocket, Req, State#{authenticated => false, user_id => undefined}, #{idle_timeout => 60000}};
-        false -> {reply, {response, 403, #{}, <<"origin_not_allowed">>}, Req, State}
+        false -> {stop, cowboy_req:reply(403, #{<<"content-type">> => <<"text/plain">>}, <<"origin_not_allowed">>, Req), State}
     end.
 
 websocket_init(State) ->
-    {reply, {text, jsx:encode(#{type => <<"auth_required">>})}, State}.
+    {reply, {text, jsx:encode(#{<<"type">> => <<"auth_required">>})}, State}.
 
 websocket_handle({text, Payload}, State = #{authenticated := false}) ->
     case decode_json(Payload) of
         {ok, #{<<"type">> := <<"auth">>, <<"token">> := Token}} ->
             case verify_token(Token) of
                 {ok, UserId} ->
-                    Reply = jsx:encode(#{type => <<"ready">>, user_id => UserId}),
+                    Reply = jsx:encode(#{<<"type">> => <<"ready">>, <<"user_id">> => UserId}),
                     {reply, {text, Reply}, State#{authenticated => true, user_id => UserId}};
                 {error, _} ->
                     {reply, {close, 4001, <<"unauthorized">>}, State}
@@ -27,14 +27,14 @@ websocket_handle({text, Payload}, State = #{authenticated := false}) ->
 websocket_handle({text, Payload}, State = #{authenticated := true}) ->
     case decode_json(Payload) of
         {ok, #{<<"type">> := <<"ping">>}} ->
-            {reply, {text, jsx:encode(#{type => <<"pong">>})}, State};
+            {reply, {text, jsx:encode(#{<<"type">> => <<"pong">>})}, State};
         {ok, _} ->
             {reply, {text, jsx:encode(#{
-                type => <<"not_ready">>,
-                reason => <<"conversation_authorization_and_delivery_adapter_not_connected">>
+                <<"type">> => <<"not_ready">>,
+                <<"reason">> => <<"conversation_authorization_and_delivery_adapter_not_connected">>
             })}, State};
         _ ->
-            {reply, {text, jsx:encode(#{type => <<"invalid_json">>})}, State}
+            {reply, {text, jsx:encode(#{<<"type">> => <<"invalid_json">>})}, State}
     end;
 websocket_handle(_Frame, State) ->
     {ok, State}.
@@ -93,12 +93,12 @@ valid_claims(Claims, Issuer, Audience) ->
     Scope = maps:get(<<"scope">>, Claims, <<>>),
     AudienceOk = case TokenAudience of
         Audience -> true;
-        Values when is_list(Values) -> lists:member(Audience, Values);
+        AudValues when is_list(AudValues) -> lists:member(Audience, AudValues);
         _ -> false
     end,
     ScopeOk = case Scope of
         Value when is_binary(Value) -> lists:member(<<"messaging:connect">>, binary:split(Value, <<" ">>, [global]));
-        Values when is_list(Values) -> lists:member(<<"messaging:connect">>, Values);
+        ScopeValues when is_list(ScopeValues) -> lists:member(<<"messaging:connect">>, ScopeValues);
         _ -> false
     end,
     is_binary(Subject) andalso byte_size(Subject) > 0

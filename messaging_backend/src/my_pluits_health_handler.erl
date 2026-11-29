@@ -7,11 +7,11 @@ init(Req0, State) ->
         andalso configured("PLUITS_JWT_ISSUER")
         andalso configured("PLUITS_JWT_AUDIENCE"),
     Body = jsx:encode(#{
-        status => <<"ok">>,
-        service => <<"my-pluits-messaging">>,
-        version => <<"0.1.0">>,
-        websocket_auth_configured => AuthConfigured,
-        messaging_routes_enabled => false
+        <<"status">> => <<"ok">>,
+        <<"service">> => <<"my-pluits-messaging">>,
+        <<"version">> => <<"0.1.0">>,
+        <<"websocket_auth_configured">> => AuthConfigured,
+        <<"messaging_routes_enabled">> => false
     }),
     Req = cowboy_req:reply(200, #{
         <<"content-type">> => <<"application/json; charset=utf-8">>,
