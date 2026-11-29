@@ -17,3 +17,12 @@ A standalone PLUITS messaging application with two communication spaces:
 ## Deployment
 
 GitHub Actions publishes the static frontend to GitHub Pages on pushes to `main`.
+
+## Account settings and legal readiness
+
+The profile settings now include an in-app Help and Information center with draft versions of the Privacy Policy, Terms of Service, Community Guidelines, account deletion guidance, and app information. These are preparation drafts, not final legal notices. They must be completed against the actual data flows and verified operator identity before public release.
+
+- Standard settings inventory: `docs/settings-inventory.md`
+- Legal documents and release checklist: `docs/legal/`
+
+The prototype still uses local-only settings and device lock behavior in several places. Account-wide security, privacy enforcement, data export/deletion, and support workflows require the authenticated backend before they can be represented as live features.
