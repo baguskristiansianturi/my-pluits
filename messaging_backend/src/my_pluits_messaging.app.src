@@ -1,0 +1,7 @@
+{application, my_pluits_messaging,
+ [{description, "My PLUITS Erlang/OTP messaging gateway scaffold"},
+  {vsn, "0.1.0"},
+  {registered, [my_pluits_messaging_sup]},
+  {mod, {my_pluits_messaging_app, []}},
+  {applications, [kernel, stdlib, crypto, cowboy, jsx]},
+  {env, [{port, 8080}]}]}.

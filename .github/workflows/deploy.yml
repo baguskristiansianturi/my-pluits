@@ -1,4 +1,4 @@
-name: Deploy My PLUITS
+name: Deploy My PLUITS and test Erlang backend
 on:
   push:
     branches: [main]
@@ -11,7 +11,7 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build:
+  frontend-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -21,7 +21,9 @@ jobs:
           test -s index.html
           test -s styles.css
           test -s app.js
+          test -s modules/security/device-lock.js
           node --check app.js
+          node --check modules/security/device-lock.js
           grep -q 'Personal' index.html
           grep -q 'Pesan pelanggan' app.js
       - name: Configure Pages
@@ -32,12 +34,28 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+  erlang-backend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Erlang/OTP and rebar3
+        uses: erlef/setup-beam@v1
+        with:
+          otp-version: '27'
+          rebar3-version: '3'
+      - name: Compile and test Erlang backend
+        working-directory: messaging_backend
+        run: |
+          rebar3 compile
+          rebar3 eunit
+          rebar3 release
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [frontend-build, erlang-backend-test]
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

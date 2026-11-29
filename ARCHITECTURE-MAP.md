@@ -1,117 +1,106 @@
 # My PLUITS — Architecture & Responsibility Map
 
-Status: phase 1 audit and boundary definition. This document records the current dependency map before any physical module extraction. It is not a claim that the modules are already isolated.
+Status: staged modularization and backend foundation. This document describes implemented boundaries versus planned production services.
 
-## Current baseline
+## Technology ownership
 
-- Repository: `baguskristiansianturi/my-pluits`
-- Production branch: `main`
-- Frontend: static HTML, CSS and browser JavaScript.
-- Main files at the audit baseline: `index.html` (~13 KB), `app.js` (~79 KB), `styles.css` (~86 KB).
-- The current JavaScript has one shared state object with 18 top-level keys and about 58 named functions.
-- The stylesheet has about 1,022 rule blocks, 29 media-query blocks and many repeated selectors. Several later overrides restyle the same chat/list/workspace components.
-- The GitHub Pages prototype is not a production messaging backend. The separate security architecture document describes the intended Go/PostgreSQL and encryption direction.
+- **PLUITS Core (Go):** account identity, authentication, device/session registry, global API, Wallet, Social and Marketplace domain services.
+- **My PLUITS Messaging (Erlang/OTP):** realtime connection lifecycle, messaging orchestration, delivery receipts, presence and group fan-out.
+- **Media Security (Rust):** untrusted image/video/document parsing, validation and safe thumbnail pipeline.
+- **PostgreSQL:** durable account and business records; messaging data ownership and database boundaries are defined by service contracts.
+- **Signal Protocol:** client-side end-to-end encryption for eligible personal conversations after supported library selection and independent review.
+- **Frontend:** current lightweight HTML/CSS/JavaScript prototype; TypeScript may be adopted incrementally, not as a prerequisite.
+
+## Current baseline and safety boundary
+
+- Production branch: `main`.
+- Frontend is a GitHub Pages prototype; no production account backend, durable messaging store, media storage, push service or E2EE is active yet.
+- The device PIN is a local privacy screen only. It is not account authentication and does not protect messages on another device.
+- Free hosting can be used for build and integration tests. A free instance that sleeps is not an always-on production messaging service.
 
 ## Architecture rule
 
-Separate responsibilities before separating files. Every module must declare:
-1. What it owns.
-2. What it may read.
-3. What it may change.
-4. Which shared components and domain services it may call.
-5. Which events it publishes and subscribes to.
-6. Which visual tokens it inherits and which module-specific styles it owns.
+Every module declares what it owns, may read/change, the services it calls, the events it publishes/subscribes to, and the visual tokens it inherits. Cross-module work passes through explicit interfaces, never private DOM or state.
 
-A module must not reach into another module's private DOM, state or CSS. Cross-module work must pass through an explicit interface or shared service.
+## Shared frontend foundation
 
-## Shared foundation — one canonical source
+- One canonical source for brand, typography, color, spacing, radius, elevation and focus tokens.
+- Shared buttons, icons, avatars, badges, inputs, menus, dialogs, toasts and responsive shell.
+- Shared identity, contact relationship, device/session and message-envelope contracts.
+- Local prototype adapter and future API/realtime adapters.
+- UI modules never implement cryptography.
 
-### Shared visual system
-- Brand mark, typography, color tokens, spacing, radius, elevation and focus states.
-- Responsive viewport shell, safe-area handling, mobile navigation and desktop navigation.
-- Shared buttons, icon buttons, avatars, badges, chips, cards, inputs, menus, dialogs and toasts.
-- Shared light/dark or custom conversation background tokens; background choices must not change message geometry or contrast rules.
-
-### Shared identity and domain primitives
-- PLUITS account identity and username.
-- Contact relationship, contact request, block/disconnect state and shared privacy rules.
-- Device/session identity and authorization boundary.
-- Message envelope, timestamp, delivery/read state, attachment metadata and notification event contracts.
-- Shared media safety/preview contract.
-
-### Shared technical services
-- App shell/router and view lifecycle.
-- Typed state/store boundaries and event dispatcher.
-- Local prototype adapter (temporary) and future API/realtime adapters.
-- Security/crypto adapter boundary. UI modules must never implement cryptography.
-- Responsive tokens and accessibility utilities.
-
-Shared foundation components are owned once. Personal and Business may configure them, but must not fork their visual implementation.
-
-## Feature ownership map
+## Feature ownership
 
 | Module | Owns | Must not own |
 |---|---|---|
-| Personal Messaging | Personal one-to-one and group conversation rules, personal inbox filters, personal chat lifecycle | Global identity, shared avatar/button styles, business order state |
-| Business Messaging | PLUITS-registered service conversations, staff/service permissions, product/order context, business notification/call policy | Personal contact identity, shared composer primitives, global design tokens |
-| Conversation UI | Message list rendering, composer layout, message action rail, reply/forward/selection presentation | Personal/business authorization rules |
-| Media & Attachments | Photo/video/file/voice-note selection, validation contract, preview and upload adapter | Chat ownership, business service permissions |
-| Contacts | Contact list, requests, categories, block and disconnect workflows | Conversation rendering and message persistence |
-| Story | Story creation, audience, viewer, expiry and story-specific interactions | Chat message history and chat composer |
-| Calls | Call entry points, call state, call history, device/call permissions | Chat list state and story state |
-| Profile & Settings | Profile, privacy, security, device controls, notification and appearance preferences | Business order rules and message transport |
-| Integrations | Connecting eligible PLUITS services and managing their permissions | Personal chat/contact ownership |
+| Personal Messaging | Personal one-to-one/group rules and inbox lifecycle | Global identity, business order state |
+| Business Messaging | PLUITS-registered service conversations, staff permissions, order context | Personal contact policy, global design tokens |
+| Conversation UI | Message list, composer, reply/forward presentation | Personal/business authorization |
+| Media & Attachments | File selection, validation contract, preview and upload adapter | Chat ownership or service permissions |
+| Contacts | Requests, categories, block/disconnect workflows | Conversation rendering and persistence |
+| Story | Creation, audience, viewer and expiry | Chat history |
+| Calls | Call entry points, call state, history and device permissions | Chat list state |
+| Profile & Settings | Profile, privacy, local lock and device controls | Business order rules |
+| Integrations | Connecting eligible PLUITS services | Personal contact ownership |
 
-## Current JavaScript dependency observations
-
-The current `state` object mixes:
-- navigation: `space`, `view`, `active`;
-- inbox interaction: `filter`, `search`, `selectedMessages`, `replyingTo`;
-- identity/contact data: `contacts`, `requests`;
-- conversation data: `chats`;
-- business/service data: `businesses`, `business`, `serviceSettings`, `products`;
-- profile/preferences: `settings`;
-- presentation/temporary state: `preview`, `autoReply`, `video`.
-
-Functions are currently interleaved in one file. The next audit pass must trace each function's state reads/writes and DOM selectors before extraction. In particular, `render()`, `renderChat()`, `setSpace()`, `goView()`, `openChat()` and `saveLocalState()` are coordination points and must remain explicit orchestration boundaries rather than being copied into each module.
-
-## CSS ownership and no-regression rules
-
-1. `styles.css` remains the visual baseline during the audit. Do not mass-move or rename selectors yet.
-2. `responsive.css` owns viewport behavior only: breakpoints, safe areas, overflow, flex/grid sizing and mobile/desktop shell transitions.
-3. Shared component appearance stays canonical. Feature modules may add only namespaced rules (for example `.personal-...`, `.business-...`, `.story-...`) and must not redefine global tokens.
-4. No broad selectors such as `button`, `.panel-card` or `.message-bubble` inside a feature module unless the selector is scoped under that module's root.
-5. A custom chat background may change the conversation canvas only; it must not change bubble sizing, attachment dimensions, composer placement or text contrast.
-
-## Physical target structure — after dependency tracing
+## Backend service boundaries
 
 ```text
-src/
-  app/
-    app-shell
-    router
-    shared-store
-    event-bus
-  shared/
-    design-tokens
-    components/
-    identity/
-    contacts/
-    messaging-core/
-    media/
-    security/
-    responsive/
-  modules/
-    personal-messaging/
-    business-messaging/
-    story/
-    calls/
-    profile-settings/
-    integrations/
-  adapters/
-    local-prototype/
-    api/
-    realtime/
+PLUITS Core (Go)
+  ├── Identity / Authentication / Device sessions
+  ├── Wallet and ledger (separate financial service boundary)
+  ├── Social
+  └── Marketplace
+          │ signed service tokens + versioned API/events
+          ▼
+My PLUITS Messaging (Erlang/OTP)
+  ├── WebSocket gateway
+  ├── Presence and connection registry
+  ├── Personal messaging domain
+  ├── Business messaging domain (separate policy)
+  └── Delivery / receipt orchestration
+
+Rust Media Security ── scoped media pipeline ── encrypted object storage
+PostgreSQL ── service-owned schemas, migrations and backup policies
+Signal Protocol ── client devices only; server relays ciphertext
+```
+
+The Erlang service must validate signed short-lived service/user tokens and must not invent identity or wallet balances. Personal and Business authorization policies remain separate. No service may update Wallet balances directly except the Wallet service.
+
+## Current code boundaries
+
+The existing app was originally concentrated in `app.js` and `styles.css`. The device-lock logic is now extracted to `modules/security/device-lock.js`; the app shell still coordinates rendering. Do not mass-move selectors or functions without tracing their dependencies.
+
+## CSS no-regression rules
+
+1. `styles.css` remains the canonical visual baseline.
+2. `responsive.css` owns viewport behavior only.
+3. Feature CSS must be namespaced beneath module roots.
+4. Shared component appearance has one canonical owner.
+5. Custom chat backgrounds may change the conversation canvas only; they must not change bubble geometry, attachment dimensions, composer placement or contrast.
+
+## Target frontend structure
+
+```text
+modules/
+  security/device-lock.js
+  personal-messaging/
+  business-messaging/
+  contacts/
+  story/
+  calls/
+  profile-settings/
+  integrations/
+shared/
+  design-system/
+  identity/
+  messaging-contracts/
+  media/
+adapters/
+  local-prototype/
+  api/
+  realtime/
 styles/
   tokens.css
   shared-components.css
@@ -123,29 +112,23 @@ styles/
     story.css
     calls.css
     profile-settings.css
+messaging_backend/
+  src/
+  test/
+  Dockerfile
 ```
-
-This is the target responsibility layout, not an instruction to perform a risky one-shot migration. Keep the existing static build deployable while each boundary is moved and verified.
 
 ## Migration sequence
 
-1. Freeze the current working baseline and record the live build.
-2. Complete a selector/function dependency inventory and map every state read/write.
-3. Establish shared design tokens and shared component contracts without changing their appearance.
-4. Stabilize responsive shell and mobile viewport behavior.
-5. Extract one low-coupling feature at a time behind a stable interface.
-6. Compare desktop, tablet and mobile screens before and after each extraction.
-7. Remove legacy rules only after confirming there are no remaining consumers.
-8. Keep each stage independently deployable and reversible.
+1. Freeze baseline and preserve rollback point.
+2. Extract security/device-lock code with no visual redesign.
+3. Trace state and DOM dependencies before each feature extraction.
+4. Establish shared design tokens and component contracts.
+5. Extract one low-coupling feature at a time and verify mobile/desktop.
+6. Build Erlang service independently; keep unauthenticated messaging disabled.
+7. Connect Go identity and signed tokens before enabling message routing.
+8. Add persistence, media storage, client E2EE and production operations only after security review.
 
 ## Responsive verification matrix
 
-- 320 × 568: narrow Android phone.
-- 360 × 640: compact Android phone.
-- 390 × 844: common modern phone.
-- 430 × 932: large phone.
-- 768 × 1024: small tablet portrait.
-- 900 × 1200: tablet boundary.
-- 1024 × 768 and 1280 × 800: desktop.
-
-Verify inbox, open conversation, composer/attachment menu, contacts, settings, profile, story viewer, calls, dialogs, keyboard visibility and safe-area spacing. Confirm no horizontal page scroll, clipped controls, hidden composer or navigation overlap.
+320×568, 360×640, 390×844, 430×932, 768×1024, 900×1200, 1024×768 and 1280×800. Verify inbox, chat, composer, attachments, contacts, settings, profile, story viewer, calls, dialogs, keyboard and safe areas.

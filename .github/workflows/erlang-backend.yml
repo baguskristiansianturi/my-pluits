@@ -1,0 +1,29 @@
+name: Erlang backend checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'messaging_backend/**'
+      - '.github/workflows/erlang-backend.yml'
+  pull_request:
+    paths:
+      - 'messaging_backend/**'
+      - '.github/workflows/erlang-backend.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: '27'
+          rebar3-version: '3'
+      - name: Compile, test and build release
+        working-directory: messaging_backend
+        run: |
+          rebar3 compile
+          rebar3 eunit
+          rebar3 release
