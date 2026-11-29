@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="My PLUITS — komunikasi personal dan layanan bisnis dalam satu aplikasi.">
   <title>My PLUITS</title>
-  <link rel="stylesheet" href="./styles.css?v=pluits-lock-refined-20261129-26">
+  <link rel="stylesheet" href="./styles.css?v=pluits-pin-recovery-flow-20261129-27">
 </head>
 <body>
   <div id="app" class="app-shell app-locked">
@@ -21,6 +21,32 @@
           <p class="lock-error" id="app-lock-error" role="alert"></p>
           <div class="lock-success" id="lock-success" aria-live="polite"><span class="success-orbit"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></div>
         </form>
+        <button type="button" class="forgot-pin-link" id="forgot-pin">Lupa PIN?</button>
+        <div class="pin-recovery" id="pin-recovery" hidden>
+          <button class="pin-recovery-back" type="button" id="recovery-back">← Kembali</button>
+          <h2 id="recovery-title">Pulihkan PIN</h2>
+          <p class="recovery-intro" id="recovery-intro">Pilih cara untuk menerima kode verifikasi.</p>
+          <div class="recovery-methods" role="group" aria-label="Metode pemulihan">
+            <button type="button" class="recovery-method active" data-recovery-method="phone">Nomor telepon</button>
+            <button type="button" class="recovery-method" data-recovery-method="email">Email</button>
+          </div>
+          <label class="visually-hidden" id="recovery-contact-label" for="recovery-contact">Nomor telepon atau alamat email</label>
+          <input id="recovery-contact" class="recovery-input" type="tel" autocomplete="tel" placeholder="+62 812 3456 7890">
+          <button type="button" class="recovery-primary" id="recovery-send">Kirim kode SMS</button>
+          <p class="recovery-feedback" id="recovery-feedback" aria-live="polite"></p>
+          <div id="recovery-code-step" hidden>
+            <label class="recovery-field-label" for="recovery-code">Kode verifikasi</label>
+            <input id="recovery-code" class="recovery-input" type="text" inputmode="numeric" maxlength="6" placeholder="Masukkan 6 digit kode" autocomplete="one-time-code">
+            <button type="button" class="recovery-primary" id="recovery-verify">Verifikasi kode</button>
+          </div>
+          <div id="recovery-new-pin-step" hidden>
+            <label class="recovery-field-label" for="recovery-new-pin">PIN baru (4 angka)</label>
+            <input id="recovery-new-pin" class="recovery-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="new-password">
+            <label class="recovery-field-label" for="recovery-confirm-pin">Ulangi PIN baru</label>
+            <input id="recovery-confirm-pin" class="recovery-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="new-password">
+            <button type="button" class="recovery-primary" id="recovery-save">Simpan PIN baru</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -102,6 +128,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
   </div>
-  <script src="./app.js?v=pluits-lock-refined-20261129-26"></script>
+  <script src="./app.js?v=pluits-pin-recovery-flow-20261129-27"></script>
 </body>
 </html>
