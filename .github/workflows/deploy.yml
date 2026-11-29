@@ -24,6 +24,8 @@ jobs:
           test -s modules/security/device-lock.js
           node --check app.js
           node --check modules/security/device-lock.js
+          grep -q 'window.MyPluitsSecurity.initAppLock' app.js
+          if grep -Eq '^[[:space:]]*initAppLock\\(\\);' app.js; then echo 'Stale device-lock initializer found'; exit 1; fi
           grep -q 'Personal' index.html
           grep -q 'Pesan pelanggan' app.js
       - name: Configure Pages
