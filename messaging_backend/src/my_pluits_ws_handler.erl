@@ -22,7 +22,7 @@ websocket_handle({text, Payload}, State = #{authenticated := false}) ->
             case verify_token(Token) of
                 {ok, AccountId} ->
                     Reply = jsx:encode(#{<<"type">> => <<"ready">>, <<"account_id">> => AccountId}),
-                    {reply, {text, Reply}, State#{authenticated => true, user_id => AccountId}};
+                    {reply, {text, Reply}, State#{authenticated => true, user_id => AccountId, access_token => Token}};
                 {error, invalid_session} ->
                     {reply, {close, 4001, <<"invalid_session">>}, State};
                 {error, _Reason} ->
@@ -37,12 +37,36 @@ websocket_handle({text, Payload}, State = #{authenticated := true}) ->
             {reply, {text, jsx:encode(#{<<"type">> => <<"pong">>})}, State};
         {ok, #{<<"type">> := <<"send_message">>} = Frame} ->
             case my_pluits_message_protocol:validate_send(Frame) of
-                {ok, _Validated} ->
-                    {reply, {text, jsx:encode(#{
-                        <<"type">> => <<"message_rejected">>,
-                        <<"code">> => <<"delivery_not_configured">>,
-                        <<"retryable">> => true
-                    })}, State};
+                {ok, Validated} ->
+                    case my_pluits_message_protocol:submit(Validated, maps:get(access_token, State)) of
+                        {ok, MessageId} ->
+                            {reply, {text, jsx:encode(#{
+                                <<"type">> => <<"message_queued">>,
+                                <<"message_id">> => MessageId,
+                                <<"conversation_id">> => maps:get(conversation_id, Validated),
+                                <<"client_message_id">> => maps:get(client_message_id, Validated)
+                            })}, State};
+                        {error, invalid_session} ->
+                            {reply, {close, 4001, <<"invalid_session">>}, State};
+                        {error, conversation_access_denied} ->
+                            {reply, {text, jsx:encode(#{
+                                <<"type">> => <<"message_rejected">>,
+                                <<"code">> => <<"conversation_access_denied">>,
+                                <<"retryable">> => false
+                            })}, State};
+                        {error, rate_limited} ->
+                            {reply, {text, jsx:encode(#{
+                                <<"type">> => <<"message_rejected">>,
+                                <<"code">> => <<"rate_limit_exceeded">>,
+                                <<"retryable">> => true
+                            })}, State};
+                        {error, _Reason} ->
+                            {reply, {text, jsx:encode(#{
+                                <<"type">> => <<"message_rejected">>,
+                                <<"code">> => <<"core_unavailable">>,
+                                <<"retryable">> => true
+                            })}, State}
+                    end;
                 {error, Code} ->
                     {reply, {text, jsx:encode(#{
                         <<"type">> => <<"message_rejected">>,
