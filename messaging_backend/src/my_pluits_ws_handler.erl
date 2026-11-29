@@ -51,8 +51,7 @@ websocket_handle({text, Payload}, State = #{authenticated := true}) ->
                     case acknowledge_delivery(maps:get(access_token, State), DeliveryId) of
                         ok ->
                             Inflight = maps:remove(DeliveryId, maps:get(delivery_inflight, State, #{})),
-                            self() ! poll_deliveries,
-                            {reply, {text, jsx:encode(#{
+                                            {reply, {text, jsx:encode(#{
                                 <<"type">> => <<"delivery_acknowledged">>,
                                 <<"delivery_id">> => DeliveryId
                             })}, State#{delivery_inflight => Inflight}};
@@ -137,7 +136,7 @@ websocket_info(poll_deliveries,
   when map_size(Inflight) =:= 0 ->
     case fetch_pending_deliveries(Token) of
         {ok, Deliveries} when Deliveries =/= [] ->
-            [First | Rest] = Deliveries,
+            [First | _Rest] = Deliveries,
             DeliveryId = maps:get(<<"delivery_id">>, First),
             Frame = jsx:encode(First#{<<"type">> => <<"message">>}),
             PollRef = erlang:send_after(1500, self(), poll_deliveries),
@@ -211,8 +210,8 @@ core_api_request(Method, Path, Token, Body) ->
                         {ssl, [{verify, verify_peer}, {cacerts, public_key:cacerts_get()}]}
                     ],
                     Request = case Method of
-                        get -> {get, {Url, Headers}};
-                        post -> {post, {Url, Headers ++ [{"content-type", "application/json"}], "application/json", binary_to_list(Body)}}
+                        get -> {Url, Headers};
+                        post -> {Url, Headers ++ [{"content-type", "application/json"}], "application/json", binary_to_list(Body)}
                     end,
                     case httpc:request(Method, Request, HttpOptions, [{body_format, binary}]) of
                         {ok, {{_Version, Status, _Reason}, _ResponseHeaders, ResponseBody}} ->
