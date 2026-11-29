@@ -22,7 +22,7 @@ Status: architecture direction for the Go + PostgreSQL backend. This document is
 - Offline delivery queue stores encrypted envelopes only and expires/deletes them after acknowledged delivery according to a documented retention policy.
 
 ## Personal-message cryptography
-- Use a maintained, independently audited Signal Protocol implementation on clients; do not invent a home-grown encryption algorithm.
+- Use a maintained, independently reviewed Signal-Protocol-compatible implementation on clients; do not invent a home-grown encryption algorithm. The upstream Signal `libsignal` repository currently exposes Java, Swift and TypeScript APIs over Rust, but explicitly says use outside Signal is unsupported; evaluate licensing, maintenance, API stability and an independent security review before any PLUITS adoption. Do not assume there is an official Go binding.
 - Signal's published specifications describe asynchronous session setup and the Double Ratchet. Use the current supported protocol suite and its post-quantum transition only after checking the maintained implementation's compatibility and migration guidance.
 - Each device has its own identity and signed/pre-keys. Encrypt separately for each recipient device; group encryption needs a reviewed group-key design.
 - Private keys remain on devices in OS-protected storage where available. The server distributes public pre-key material and relays ciphertext; it must not receive private keys.
