@@ -37,7 +37,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run media URL allowlist tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run frontend security and legal center tests
         run: node --test tests/*.test.cjs
 
   secret-scan:
