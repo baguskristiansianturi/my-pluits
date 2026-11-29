@@ -36,6 +36,10 @@ const { chromium } = require("playwright");
       await chats.first().click();
       await page.waitForFunction(() => document.querySelector("#chat-view") && !document.querySelector("#chat-view").classList.contains("hidden"));
       assert.match(await page.locator("#message-stream").innerText(), /Hai! Kamu ada waktu besok pagi/);
+      if (viewport.width <= 760) {
+        await page.locator("#back-list").click();
+        await page.waitForFunction(() => document.querySelector("#chat-view")?.classList.contains("hidden"));
+      }
 
       const openWorkspace = async (selector, expectedHeading) => {
         await page.locator(selector).click();
