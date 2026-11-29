@@ -15,7 +15,7 @@ This is the first independently buildable Erlang/OTP service boundary for My PLU
 - Chat message routing is disabled. The Go Core identity/contact/conversation authorization adapter is not connected yet.
 - No message persistence, offline queue, group fan-out, push notification, media storage or E2EE is implemented.
 - Never expose this as a production chat service until authorization, persistence, rate limits, monitoring, TLS, backups and security review are complete.
-- The JWT secret must be a strong secret supplied by the deployment environment. Never commit it to Git.
+- The Go API URL must use HTTPS. The opaque bearer token is sent only in the Authorization header to Go; never log it or put it in a URL.
 - Configure `PLUITS_CORE_API_URL` (HTTPS URL of the deployed Go Core API) and comma-separated `PLUITS_ALLOWED_ORIGINS`. The Go API must be deployed and `/v1/identity/me` must be reachable from the Erlang host.
 
 ## Local build

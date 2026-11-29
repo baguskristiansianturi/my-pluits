@@ -4,8 +4,13 @@
 
 init(Req, State) ->
     case origin_allowed(cowboy_req:header(<<"origin">>, Req)) of
-        true -> {cowboy_websocket, Req, State#{authenticated => false, user_id => undefined}, #{idle_timeout => 60000}};
-        false -> {stop, cowboy_req:reply(403, #{<<"content-type">> => <<"text/plain">>}, <<"origin_not_allowed">>, Req), State}
+        true ->
+            {cowboy_websocket, Req, State#{authenticated => false, user_id => undefined},
+             #{idle_timeout => 60000, max_frame_size => 16384}};
+        false ->
+            {stop, cowboy_req:reply(403,
+                #{<<"content-type">> => <<"text/plain">>},
+                <<"origin_not_allowed">>, Req), State}
     end.
 
 websocket_init(State) ->
@@ -14,7 +19,45 @@ websocket_init(State) ->
 websocket_handle({text, Payload}, State = #{authenticated := false}) ->
     case decode_json(Payload) of
         {ok, #{<<"type">> := <<"auth">>, <<"token">> := Token}} ->
-            case verify_token(Token) when is_binary(Token), byte_size(Token) > 0, byte_size(Token) =< 256 ->
+            case verify_token(Token) of
+                {ok, AccountId} ->
+                    Reply = jsx:encode(#{<<"type">> => <<"ready">>, <<"account_id">> => AccountId}),
+                    {reply, {text, Reply}, State#{authenticated => true, user_id => AccountId}};
+                {error, invalid_session} ->
+                    {reply, {close, 4001, <<"invalid_session">>}, State};
+                {error, _Reason} ->
+                    {reply, {close, 1013, <<"identity_service_unavailable">>}, State}
+            end;
+        _ ->
+            {reply, {close, 4001, <<"authentication_required">>}, State}
+    end;
+websocket_handle({text, Payload}, State = #{authenticated := true}) ->
+    case decode_json(Payload) of
+        {ok, #{<<"type">> := <<"ping">>}} ->
+            {reply, {text, jsx:encode(#{<<"type">> => <<"pong">>})}, State};
+        {ok, _} ->
+            {reply, {text, jsx:encode(#{
+                <<"type">> => <<"not_ready">>,
+                <<"reason">> => <<"conversation_authorization_and_delivery_adapter_not_connected">>
+            })}, State};
+        _ ->
+            {reply, {text, jsx:encode(#{<<"type">> => <<"invalid_json">>})}, State}
+    end;
+websocket_handle(_Frame, State) ->
+    {ok, State}.
+
+websocket_info(_Info, State) ->
+    {ok, State}.
+
+terminate(_Reason, _PartialReq, _State) ->
+    ok.
+
+decode_json(Payload) ->
+    try {ok, jsx:decode(Payload, [return_maps])}
+    catch _:_ -> {error, invalid_json}
+    end.
+
+verify_token(Token) when is_binary(Token), byte_size(Token) > 0, byte_size(Token) =< 256 ->
     case os:getenv("PLUITS_CORE_API_URL") of
         BaseUrl when is_list(BaseUrl), BaseUrl =/= [] ->
             case lists:prefix("https://", string:lowercase(BaseUrl)) of
