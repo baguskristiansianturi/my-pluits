@@ -28,7 +28,7 @@
   }
 
   async function persistDevicePin(pin) {
-    if (!/^\\d{4}$/.test(pin)) throw new Error("PIN must contain exactly four digits.");
+    if (!/^\d{4}$/.test(pin)) throw new Error("PIN must contain exactly four digits.");
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const credential = {
       version: 2,
