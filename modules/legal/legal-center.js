@@ -87,7 +87,12 @@
       '<div class="panel-card legal-document">' + doc.sections.map((s) => '<section class="legal-section"><h3>' + s[0] + '</h3><p>' + s[1] + '</p></section>').join("") + '</div>' +
       '<div class="panel-card legal-navigation"><h3>Dokumen dan bantuan lainnya</h3>' +
       Object.keys(pages).filter(k => k !== selected).map(k => '<button class="legal-link-row" data-legal-page="' + k + '"><span>' + pages[k].title + '</span><b>›</b></button>').join("") +
-      '</div>';
+      '</div>' +
+      '<div class="panel-card legal-navigation"><h3>Dokumen versi web</h3>' +
+      '<a class="legal-link-row" href="./privacy-policy.html"><span>Kebijakan Privasi — halaman web</span><b>↗</b></a>' +
+      '<a class="legal-link-row" href="./terms-of-service.html"><span>Ketentuan Layanan — halaman web</span><b>↗</b></a>' +
+      '<a class="legal-link-row" href="./community-guidelines.html"><span>Pedoman Komunitas — halaman web</span><b>↗</b></a>' +
+      '<a class="legal-link-row" href="./delete-account.html"><span>Penghapusan Akun — halaman web</span><b>↗</b></a></div>';
     target.querySelector("#legal-back").addEventListener("click", onBack);
     target.querySelectorAll("[data-legal-page]").forEach(button => button.addEventListener("click", () => render(target, button.dataset.legalPage, onBack)));
   }
