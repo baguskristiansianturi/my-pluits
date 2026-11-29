@@ -50,7 +50,7 @@ jobs:
           rebar3 compile
           rebar3 eunit
           rebar3 release
-      - name: Smoke test Erlang health endpoint
+      - name: Smoke test Erlang HTTP and WebSocket endpoints
         working-directory: messaging_backend
         run: |
           ./_build/default/rel/my_pluits_messaging/bin/my_pluits_messaging foreground > /tmp/my-pluits-messaging.log 2>&1 &
@@ -64,6 +64,65 @@ jobs:
           done
           cat /tmp/my-pluits-health.json
           grep -q '"status":"ok"' /tmp/my-pluits-health.json
+          python - <<'PY'
+          import base64, json, os, socket
+          host, port = "127.0.0.1", 8080
+          sock = socket.create_connection((host, port), timeout=5)
+          sock.settimeout(5)
+          key = base64.b64encode(os.urandom(16)).decode()
+          request = (
+              "GET /ws HTTP/1.1\\r\\n"
+              "Host: 127.0.0.1:8080\\r\\n"
+              "Upgrade: websocket\\r\\n"
+              "Connection: Upgrade\\r\\n"
+              f"Sec-WebSocket-Key: {key}\\r\\n"
+              "Sec-WebSocket-Version: 13\\r\\n"
+              "Origin: https://baguskristiansianturi.github.io\\r\\n\\r\\n"
+          )
+          sock.sendall(request.encode())
+          buffer = b""
+          while b"\\r\\n\\r\\n" not in buffer:
+              chunk = sock.recv(4096)
+              if not chunk:
+                  raise SystemExit("WebSocket handshake closed unexpectedly")
+              buffer += chunk
+          headers, buffer = buffer.split(b"\\r\\n\\r\\n", 1)
+          if b" 101 " not in headers:
+              raise SystemExit(f"WebSocket upgrade failed: {headers!r}")
+
+          def recv_exact(size):
+              global buffer
+              while len(buffer) < size:
+                  chunk = sock.recv(4096)
+                  if not chunk:
+                      raise SystemExit("WebSocket closed before expected frame")
+                  buffer += chunk
+              result, buffer = buffer[:size], buffer[size:]
+              return result
+
+          def recv_frame():
+              first, second = recv_exact(2)
+              length = second & 0x7f
+              if length == 126:
+                  length = int.from_bytes(recv_exact(2), "big")
+              elif length == 127:
+                  length = int.from_bytes(recv_exact(8), "big")
+              return first & 0x0f, recv_exact(length)
+
+          opcode, payload = recv_frame()
+          if opcode != 1 or json.loads(payload).get("type") != "auth_required":
+              raise SystemExit(f"Unexpected WebSocket greeting: {opcode}, {payload!r}")
+
+          auth_payload = json.dumps({"type": "auth", "token": "invalid-test-token"}).encode()
+          mask = os.urandom(4)
+          masked = bytes(value ^ mask[index % 4] for index, value in enumerate(auth_payload))
+          sock.sendall(bytes([0x81, 0x80 | len(auth_payload)]) + mask + masked)
+          opcode, payload = recv_frame()
+          if opcode != 8 or int.from_bytes(payload[:2], "big") != 1013:
+              raise SystemExit(f"Expected fail-closed auth close 1013, got opcode={opcode}, payload={payload!r}")
+          print("WebSocket upgrade and fail-closed authentication smoke test passed.")
+          sock.close()
+          PY
   deploy:
     environment:
       name: github-pages
