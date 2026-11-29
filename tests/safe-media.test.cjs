@@ -5,6 +5,8 @@ const { safeMediaURL } = require("../modules/security/safe-media.js");
 
 test("allows HTTPS and same-origin secure blob media", () => {
   assert.equal(safeMediaURL("https://images.unsplash.com/a.jpg", "image"), "https://images.unsplash.com/a.jpg");
+  assert.equal(safeMediaURL("https://attacker.example/a.jpg", "image"), "");
+  assert.equal(safeMediaURL("https://user@images.unsplash.com/a.jpg", "image"), "");
   assert.equal(safeMediaURL("blob:https://app.example.test/abc", "video"), "blob:https://app.example.test/abc");
 });
 
