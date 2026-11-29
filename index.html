@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="My PLUITS — komunikasi personal dan layanan bisnis dalam satu aplikasi.">
+  <title>My PLUITS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi">
+      <a class="brand" href="#" aria-label="My PLUITS">
+        <span class="brand-mark"><span></span></span>
+        <span>my <b>PLUITS</b></span>
+      </a>
+      <div class="space-switch" role="tablist" aria-label="Ruang pesan">
+        <button class="space-tab active" data-space="personal" role="tab" aria-selected="true"><span class="tab-icon">◉</span><span>Personal</span></button>
+        <button class="space-tab" data-space="business" role="tab" aria-selected="false"><span class="tab-icon">▣</span><span>Business</span><span class="lock-dot" id="business-indicator"></span></button>
+      </div>
+      <div class="sidebar-heading"><span id="list-heading">PESAN PRIBADI</span><button class="icon-button" id="new-chat" aria-label="Pesan baru">＋</button></div>
+      <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Cari percakapan"></label>
+      <div class="filter-row" id="filters">
+        <button class="filter-chip selected" data-filter="all">Semua</button>
+        <button class="filter-chip" data-filter="unread">Belum dibaca</button>
+      </div>
+      <div class="conversation-list" id="conversation-list"></div>
+      <div class="sidebar-bottom">
+        <button class="nav-row" data-view="contacts"><span>♧</span> Kontak <span class="nav-count" id="contact-count">0</span></button>
+        <button class="nav-row" data-view="settings"><span>⚙</span> Pengaturan</button>
+        <div class="profile-mini"><div class="avatar avatar-self">BK</div><div class="profile-copy"><b>Bagus Kristian</b><small>@bagusks</small></div><button class="icon-button" data-view="profile" aria-label="Profil">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="mobile-header">
+        <a class="brand" href="#"><span class="brand-mark"><span></span></span><span>my <b>PLUITS</b></span></a>
+        <button class="icon-button" id="mobile-search" aria-label="Cari">⌕</button>
+      </header>
+      <section class="welcome-state" id="welcome-state">
+        <div class="welcome-art"><div class="art-bubble bubble-one">✦</div><div class="art-bubble bubble-two">•••</div><div class="art-phone"><div class="phone-mark"><span></span></div><div class="phone-line"></div><div class="phone-line short"></div><div class="phone-reply"></div></div></div>
+        <h1>Komunikasi jadi lebih dekat.</h1>
+        <p>Pilih percakapan untuk mulai terhubung. Semua komunikasi PLUITS hadir dalam satu tempat.</p>
+        <div class="welcome-actions"><button class="primary-button" id="start-chat">Mulai percakapan <span>→</span></button></div>
+      </section>
+      <section class="chat-view hidden" id="chat-view">
+        <header class="chat-header" id="chat-header"></header>
+        <div class="context-banner hidden" id="context-banner"></div>
+        <div class="message-stream" id="message-stream"></div>
+        <div class="composer-wrap">
+          <div class="composer-tools"><button class="tool-button" data-action="attach" aria-label="Lampirkan">＋</button><button class="tool-button" data-action="product" id="product-tool" aria-label="Bagikan produk">▧</button><span class="composer-hint" id="composer-hint">Pesan pribadi</span></div>
+          <div class="composer"><textarea id="message-input" rows="1" placeholder="Tulis pesan..."></textarea><button class="send-button" id="send-message" aria-label="Kirim pesan">➤</button></div>
+        </div>
+      </section>
+      <section class="workspace-view hidden" id="workspace-view"></section>
+    </main>
+    <nav class="mobile-nav">
+      <button class="mobile-nav-item active" data-mobile="chats"><span>▤</span><small>Pesan</small></button>
+      <button class="mobile-nav-item" data-mobile="contacts"><span>♧</span><small>Kontak</small></button>
+      <button class="mobile-nav-item" data-mobile="business"><span>▣</span><small>Bisnis</small></button>
+      <button class="mobile-nav-item" data-mobile="settings"><span>⚙</span><small>Pengaturan</small></button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
