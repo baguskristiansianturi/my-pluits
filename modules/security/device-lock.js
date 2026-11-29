@@ -27,6 +27,21 @@
     return toBase64(new Uint8Array(bits));
   }
 
+  async function persistDevicePin(pin) {
+    if (!/^\\d{4}$/.test(pin)) throw new Error("PIN must contain exactly four digits.");
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const credential = {
+      version: 2,
+      algorithm: "PBKDF2-SHA256",
+      iterations: ITERATIONS,
+      salt: toBase64(salt),
+      hash: await deriveHash(pin, salt)
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(credential));
+    localStorage.removeItem(LEGACY_KEY);
+    return credential;
+  }
+
   function constantTimeEqual(left, right) {
     if (left.length !== right.length) return false;
     let difference = 0;
@@ -130,15 +145,7 @@
     };
 
     const saveNewPin = async (pin) => {
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      credential = {
-        version: 2,
-        algorithm: "PBKDF2-SHA256",
-        iterations: ITERATIONS,
-        salt: toBase64(salt),
-        hash: await deriveHash(pin, salt)
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(credential));
+      credential = await persistDevicePin(pin);
     };
 
     const check = async () => {
@@ -255,5 +262,5 @@
     });
   }
 
-  window.MyPluitsSecurity = { initAppLock };
+  window.MyPluitsSecurity = { initAppLock, setDevicePin: persistDevicePin };
 })();
