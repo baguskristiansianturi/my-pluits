@@ -12,7 +12,16 @@
     if (!url || /[\u0000-\u0020"'<>\\]/.test(url)) return "";
 
     if (url.length > 8192 && !url.startsWith("data:")) return "";
-    if (/^https:\/\//i.test(url)) return url;
+    if (/^https:\/\//i.test(url)) {
+      try {
+        const parsed = new URL(url);
+        const allowedHosts = new Set(["images.unsplash.com", "baguskristiansianturi.github.io"]);
+        if (parsed.protocol !== "https:" || parsed.username || parsed.password || (parsed.port && parsed.port !== "443") || !allowedHosts.has(parsed.hostname.toLowerCase())) return "";
+        return url;
+      } catch (_) {
+        return "";
+      }
+    }
     if (/^blob:https:\/\//i.test(url) || /^blob:http:\/\/localhost(?::\d+)?\//i.test(url)) return url;
 
     const base64 = "[a-z0-9+/]+={0,2}";
