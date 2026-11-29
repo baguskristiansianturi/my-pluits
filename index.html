@@ -59,10 +59,11 @@
       <section class="workspace-view hidden" id="workspace-view"></section>
     </main>
     <nav class="mobile-nav" aria-label="Navigasi utama">
-      <button class="mobile-nav-item active" data-mobile="chats" aria-label="Chat"><span class="nav-glyph">▤</span><small>Chat</small></button>
-      <button class="mobile-nav-item story-nav" data-mobile="story" aria-label="Story"><span class="nav-glyph">＋</span><small>Story</small></button>
-      <button class="mobile-nav-item" data-mobile="calls" aria-label="Panggilan"><span class="nav-glyph">⌕</span><small>Panggilan</small></button>
-      <button class="mobile-nav-item" data-mobile="profile" aria-label="Profil"><span class="nav-glyph profile-glyph">BK</span><small>Profil</small></button>
+      <button class="mobile-nav-item active" data-mobile="chats" aria-label="Chat"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.8A2.8 2.8 0 0 1 6.8 3h10.4A2.8 2.8 0 0 1 20 5.8v8.4a2.8 2.8 0 0 1-2.8 2.8H9l-5 4V5.8Z"/><path d="M8 8h8M8 12h5"/></svg><small>Chat</small></button>
+      <button class="mobile-nav-item" data-mobile="story" aria-label="Story"><svg class="nav-icon story-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.2"/></svg><small>Story</small></button>
+      <button class="mobile-nav-item create-nav" data-mobile="create" aria-label="Buat Story"><span class="create-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><small>Buat</small></button>
+      <button class="mobile-nav-item" data-mobile="calls" aria-label="Panggilan"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 10 7.4 8.3 9.5a14.2 14.2 0 0 0 6.2 6.2l2.1-1.7 3.6 2.8-.8 3.4c-.2.8-1 1.3-1.8 1.2C9.4 20.2 3.8 14.6 2.6 6.4c-.1-.8.4-1.6 1.2-1.8l3.4-.8Z"/></svg><small>Panggilan</small></button>
+      <button class="mobile-nav-item" data-mobile="profile" aria-label="Profil"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg><small>Profil</small></button>
     </nav>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>

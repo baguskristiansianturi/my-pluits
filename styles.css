@@ -43,3 +43,15 @@
 .security-status b,.security-status small{display:block;}
 .security-status b{font-size:12px;color:#315c43;}
 .security-status small{font-size:10px;color:#6d8877;margin-top:3px;}
+
+/* Bottom navigation: distinct, recognizable actions */
+.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr));}
+.mobile-nav-item{gap:4px;min-width:0;padding:5px 0 3px;}
+.mobile-nav-item .nav-icon{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;}
+.mobile-nav-item .story-icon{stroke-width:1.9;}
+.mobile-nav-item.create-nav{color:var(--teal);}
+.create-nav-icon{width:35px;height:35px;margin-top:-13px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px #159b8730;}
+.create-nav-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;}
+.mobile-nav-item.create-nav small{margin-top:-1px;}
+.mobile-nav-item.active .nav-icon{stroke-width:2.3;}
+.mobile-nav-item.active small{font-weight:800;}
