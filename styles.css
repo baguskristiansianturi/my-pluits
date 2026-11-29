@@ -283,3 +283,29 @@ button,input,textarea{font-family:inherit}
  .mobile-nav-item.create-nav .create-nav-icon{width:34px;height:34px;border-radius:12px;background:#118f7a;box-shadow:0 4px 10px rgba(17,143,122,.2)}
  .mobile-nav-item.create-nav small{color:#77867e}
 }
+
+/* Chat media, device attachments and in-chat search */
+.chat-searchbar{display:flex;align-items:center;gap:9px;flex:0 0 auto;padding:9px 18px;background:#fff;border-bottom:1px solid #e8eeeb;color:#829189}
+.chat-searchbar input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#24332e;font:12px "DM Sans",sans-serif}
+#chat-search-count{font-size:10px;white-space:nowrap;color:#7c8982}
+.message-row.search-match .message-bubble{outline:2px solid #159b87;outline-offset:2px}
+.shared-media{width:min(320px,100%);max-width:100%;overflow:hidden}
+.shared-media img,.shared-media video{display:block;width:auto;height:auto;max-width:100%;max-height:420px;object-fit:contain;border:0;border-radius:0;background:transparent}
+.message-bubble.media-bubble{padding:4px;background:transparent;border:0;box-shadow:none}
+.message-bubble.media-bubble .message-time{display:block;text-align:right;padding:3px 5px 1px}
+.photo-placeholder{min-width:190px;min-height:120px;display:grid;place-items:center;background:#e7eee9;color:#718078}
+.file-message{display:flex;align-items:center;gap:11px;min-width:190px;max-width:270px;padding:10px 12px;border-radius:10px;background:#f3f7f5;color:#25372f;text-decoration:none}
+.file-icon{width:36px;height:40px;display:grid;place-items:center;border-radius:8px;background:#e2f2eb;color:#128c7e;font-size:21px}
+.file-message b,.file-message small{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-message b{font-size:11px}.file-message small{font-size:9px;color:#7d8b83;margin-top:3px}
+.attachment-caption{font-size:11px;padding:5px 3px}
+@media(max-width:760px){
+ .chat-searchbar{padding:8px 12px}
+ .composer-tools{display:flex;align-items:center;gap:4px;margin:0 0 7px;padding:0 2px}
+ .composer-tools .tool-button{width:34px;height:34px;border:1px solid #e7eeea;border-radius:11px;background:#fff}
+ .composer-tools .composer-hint{margin-left:auto;font-size:10px}
+ .composer-wrap{padding:7px 9px max(10px,env(safe-area-inset-bottom))}
+ .shared-media{width:min(270px,72vw)}
+ .shared-media img,.shared-media video{max-height:54vh}
+ .message-row{max-width:91%}
+}

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=navigation-active-20261129-7">
+  <link rel="stylesheet" href="./styles.css?v=chat-media-search-20261129-8">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -57,10 +57,12 @@
       <section class="chat-view hidden" id="chat-view">
         <header class="chat-header" id="chat-header"></header>
         <div class="context-banner hidden" id="context-banner"></div>
+        <div class="chat-searchbar hidden" id="chat-searchbar"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="chat-message-search" type="search" placeholder="Cari pesan dalam percakapan"><span id="chat-search-count"></span><button class="icon-button" id="chat-search-close" aria-label="Tutup pencarian">×</button></div>
         <div class="message-stream" id="message-stream"></div>
         <div class="composer-wrap">
-          <div class="composer-tools"><button class="tool-button" data-action="attach" aria-label="Lampirkan">＋</button><button class="tool-button" data-action="product" id="product-tool" aria-label="Bagikan produk">▧</button><span class="composer-hint" id="composer-hint">Pesan pribadi</span></div>
+          <div class="composer-tools"><button class="tool-button" data-action="attach-image" aria-label="Foto dan video" title="Foto dan video"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></button><button class="tool-button" data-action="attach-file" aria-label="Lampirkan file" title="Lampirkan file"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m8 12.5 7.2-7.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a6 6 0 0 1-8.5-8.5l9-9"/></svg></button><button class="tool-button" data-action="product" id="product-tool" aria-label="Bagikan produk" title="Bagikan produk">▧</button><span class="composer-hint" id="composer-hint">Pesan pribadi</span></div>
           <div class="composer"><textarea id="message-input" rows="1" placeholder="Tulis pesan..."></textarea><button class="send-button" id="send-message" aria-label="Kirim pesan">➤</button></div>
+          <input id="image-file-input" type="file" accept="image/*,video/*" hidden><input id="document-file-input" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.rar,application/*,text/*" hidden>
         </div>
       </section>
       <section class="workspace-view hidden" id="workspace-view"></section>
@@ -90,6 +92,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
   </div>
-  <script src="./app.js?v=navigation-active-20261129-7"></script>
+  <script src="./app.js?v=chat-media-search-20261129-8"></script>
 </body>
 </html>
