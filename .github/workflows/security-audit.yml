@@ -14,6 +14,14 @@ permissions:
   security-events: write
 
 jobs:
+  frontend-security-tests:
+    name: Frontend security regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run media URL allowlist tests
+        run: node --test tests/*.test.cjs
+
   secret-scan:
     name: Full-history secret scan
     runs-on: ubuntu-latest
