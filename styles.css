@@ -747,3 +747,22 @@ button{ -webkit-tap-highlight-color:transparent }
 #app.app-locked .app-lock-card .lock-error{min-height:9px!important;margin-top:8px!important}
 #app.unlocking>:not(.app-lock-screen){filter:blur(0)!important;opacity:1!important;transform:none!important;transition:filter .32s ease,opacity .32s ease,transform .32s ease}
 @media(max-width:480px){#app.app-locked .app-lock-card{width:min(100%,278px)!important;padding:24px 18px 20px!important}}
+
+/* PIN recovery: compact, mobile-first verification journey */
+#app-lock-form .forgot-pin-link{display:block;margin:12px auto 0;padding:5px 10px;border:0;background:transparent;color:#278b75;font:600 13px inherit;cursor:pointer}
+#app-lock-form .forgot-pin-link:active{opacity:.7}
+.pin-recovery{width:100%;text-align:left;animation:recovery-in .22s ease both}
+.pin-recovery[hidden],.pin-recovery [hidden]{display:none!important}
+.pin-recovery-back{border:0;background:transparent;color:#328c79;font-size:13px;font-weight:650;padding:0;margin:0 0 15px;cursor:pointer}
+.pin-recovery h2{font-size:20px;line-height:1.2;margin:0 0 7px;color:#183d36}
+.pin-recovery .recovery-intro{font-size:12px;line-height:1.5;color:#71817c;margin:0 0 16px}
+.recovery-methods{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px;padding:4px;border-radius:12px;background:#edf3f0}
+.recovery-method{border:0;border-radius:9px;background:transparent;color:#63756f;padding:10px 6px;font-size:12px;font-weight:650}
+.recovery-method.active{background:#fff;color:#247e6c;box-shadow:0 1px 5px #173e3218}
+.recovery-input{display:block;width:100%;height:44px;border:1px solid #dce7e1;border-radius:11px;background:#fff;padding:0 12px;margin:7px 0 11px;font:500 14px inherit;color:#183d36;outline:none}
+.recovery-input:focus{border-color:#63ad99;box-shadow:0 0 0 3px #63ad991c}
+.recovery-primary{width:100%;height:43px;border:0;border-radius:11px;background:#187f6d;color:#fff;font-size:13px;font-weight:700;cursor:pointer;margin-top:5px}
+.recovery-field-label{display:block;margin:12px 0 3px;color:#435c54;font-size:12px;font-weight:650}
+.recovery-feedback{font-size:11px;line-height:1.5;color:#64766f;margin:11px 0 0;min-height:15px}
+.recovery-feedback.error{color:#b44d4d}
+@keyframes recovery-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
