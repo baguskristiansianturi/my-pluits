@@ -50,6 +50,8 @@ jobs:
           rebar3 compile
           rebar3 eunit
           rebar3 release
+      - name: Build Erlang Docker image
+        run: docker build -f messaging_backend/Dockerfile -t my-pluits-messaging:ci messaging_backend
       - name: Smoke test Erlang HTTP and WebSocket endpoints
         working-directory: messaging_backend
         run: |
